@@ -63,7 +63,7 @@
   var en=(de.lang||'').toLowerCase().indexOf('en')===0;
   var b=d.createElement('button');
   b.className='fs';b.type='button';
-  b.innerHTML='<svg class="i-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9.6V4.6h5M14.4 4.6h5v5M19.4 14.4v5h-5M9.6 19.4h-5v-5"/></svg><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 4.6v5h-5M19.4 9.6h-5v-5M14.4 19.4v-5h5M4.6 14.4h5v5"/></svg>';
+  b.innerHTML='<svg class="i-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9.6V4.6h5M14.4 4.6h5v5M19.4 14.4v5h-5M9.6 19.4h-5v-5"/></svg><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 5.2L18.8 18.8M18.8 5.2L5.2 18.8"/></svg>';
   function label(){var t=isFs()?(en?'Exit full screen':'Sair da tela cheia'):(en?'Full screen':'Tela cheia');b.setAttribute('aria-label',t);b.title=t}
   function sync(){b.classList.toggle('on',isFs());label()}
   b.addEventListener('click',function(){try{if(isFs())exit.call(d);else req.call(de)}catch(e){}});
