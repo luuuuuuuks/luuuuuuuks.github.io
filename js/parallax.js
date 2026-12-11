@@ -3,7 +3,7 @@
   if(window.__px){window.__px()}                       // limpa a execucao anterior (navegacao sem recarregar)
   var el=document.querySelector('.photo');
   if(!el||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var AMP=.035, raf=0;                                // deslocamento maximo: ~3,5% da altura da foto para cima/baixo
+  var AMP=.085, raf=0;                                // deslocamento maximo: ~8,5% da altura da foto para cima/baixo (a camada tem 11% de folga)
   function update(){
     raf=0;
     var r=el.getBoundingClientRect(),vh=window.innerHeight;
