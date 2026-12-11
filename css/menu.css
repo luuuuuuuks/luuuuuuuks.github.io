@@ -9,3 +9,12 @@
 @media (max-aspect-ratio:1/1){
   .menu{top:5vw;right:6vw;gap:clamp(18px,6.5vw,30px);font-size:clamp(11px,3.2vw,15px)}
 }
+/* botao de tela cheia (so na Home): canto superior esquerdo, alinhado a esquerda com a marca e na linha do menu */
+.fs{position:absolute;top:2vw;left:10.7vw;z-index:10;display:block;width:clamp(11px,1.074vw,22px);height:clamp(11px,1.074vw,22px);padding:0;margin:0;border:0;background:none;color:#fff;cursor:pointer;line-height:0;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+.fs:hover{opacity:.55}
+.fs:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.fs svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:square;stroke-linejoin:miter}
+.fs .i-out{display:none}.fs.on .i-in{display:none}.fs.on .i-out{display:block}
+@media (max-aspect-ratio:1/1){
+  .fs{top:calc(5vw + 24px);left:6vw;width:clamp(12px,3.4vw,16px);height:clamp(12px,3.4vw,16px)}
+}

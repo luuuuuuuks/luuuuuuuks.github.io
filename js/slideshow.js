@@ -27,7 +27,8 @@
     s.classList.add('on');
   }
   load(slides[0],function(ok){if(ok)activate(0)});load(slides[1]);
-  setInterval(function(){
+  var timer=setInterval(function(){
+    if(!wrap.isConnected){clearInterval(timer);return}   // pagina trocada sem recarregar (tela cheia): para este slideshow
     if(document.hidden)return;
     var nxt=(cur+1)%N;
     load(slides[nxt],function(ok){
