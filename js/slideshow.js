@@ -9,14 +9,17 @@
   ];
   var INTERVAL=4000, MOVE=9, MOVES=['kbZoom','kbLeft','kbZoomOut','kbRight'], reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches, wrap=document.querySelector('.slides');
   if(!wrap)return;
-  var slides=FILES.map(function(f){var s=document.createElement('i');s.dataset.src=IMG+f;wrap.appendChild(s);return s}), N=slides.length, cur=0;
+  var slides=FILES.map(function(f){var s=document.createElement('i');s._src=IMG+f;wrap.appendChild(s);return s}), N=slides.length, cur=0;
+  // Carrega a imagem de um slide (se ainda não estiver carregada)
   function load(s,cb){
-    if(!s.dataset.src){cb&&cb(!!s.style.backgroundImage);return}
-    var src=s.dataset.src,im=new Image();delete s.dataset.src;
+    if(s.style.backgroundImage){cb&&cb(true);return}
+    var src=s._src,im=new Image();
     im.onload=function(){s.style.backgroundImage='url("'+src+'")';cb&&cb(true)};
     im.onerror=function(){cb&&cb(false)};
     im.src=src;
   }
+  // Libera da memória a imagem de um slide que já saiu (evita travar/ficar preto com fotos grandes)
+  function unload(s){if(!s.classList.contains('on'))s.style.backgroundImage=''}
   function activate(i){
     var s=slides[i];
     s.style.animation='none'; void s.offsetWidth;                 // reinicia o movimento
@@ -29,7 +32,8 @@
     var nxt=(cur+1)%N;
     load(slides[nxt],function(ok){
       if(!ok){cur=nxt;return}                 // arquivo ausente: pula
-      slides[cur].classList.remove('on');activate(nxt);cur=nxt;
+      var prev=slides[cur];prev.classList.remove('on');activate(nxt);cur=nxt;
+      setTimeout(function(){unload(prev)},2200);   // depois do fade (1.4s), libera a foto anterior
       load(slides[(cur+1)%N]);
     });
   },INTERVAL);
