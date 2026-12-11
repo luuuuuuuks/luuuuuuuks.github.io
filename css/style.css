@@ -37,10 +37,10 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 .top a{cursor:pointer}
 /* Marcas que trabalhei: grade de logos pretos (6 colunas) e titulo a direita.
    Tudo o que vem depois (.after) desce para abrir espaco: --bx e --bp = altura extra da secao. */
-.pg{--bp:388}
-.after{--bx:388}
+.pg{--bp:330}
+.after{--bx:330}
 .brands-h{--y:1338;--w:260;--h:52;--fs:28;--lh:25;--ls:-.6;font-weight:800;font-stretch:96%;text-align:right;text-transform:uppercase}
-.brands{--y:1330;--w:558;--h:290;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:calc(var(--s)*58);align-items:center;justify-items:center}
+.brands{--y:1330;--w:558;--h:232;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:calc(var(--s)*58);align-items:center;justify-items:center}
 .brands img{width:calc(var(--s)*var(--w)*var(--k,1));height:auto}
 
 /* PT: titulo em duas linhas (OLÁ, SOU / O LUCAS.) no mesmo tamanho do original; o restante desce 94 */
@@ -50,11 +50,11 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 
 /* celular (ate 478px): canvas de 320, margens de 6vw como na Home; texto quebra naturalmente */
 @media (max-width:478px){
-  .pg{--s:calc(100vw/320);--L:6vw;--R:6vw;--bp:510;height:calc(var(--s)*(1380 + var(--dyp) + var(--bp,0)))}
-  .after{--bx:510}
+  .pg{--s:calc(100vw/320);--L:6vw;--R:6vw;--bp:422;height:calc(var(--s)*(1380 + var(--dyp) + var(--bp,0)))}
+  .after{--bx:422}
   .brands-h{--y:965;--w:282;--h:30;--fs:19;--lh:24;--ls:-.4;text-align:left;left:var(--L);right:auto}
   .en .brands-h{--fs:17}
-  .brands{--y:1007;--w:282;--h:440;--k:.8;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc(var(--s)*44)}
+  .brands{--y:1007;--w:282;--h:352;--k:.8;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc(var(--s)*44)}
   .t{white-space:normal;text-wrap:pretty}
   .d{display:none}
   .logo{--y:52;--w:103;--h:103}
