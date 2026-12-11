@@ -1,0 +1,64 @@
+/* Sobre — tamanhos de texto e quebras como no Readymag: canvas de 1024px que acompanha a largura da tela
+   (ate 2x, como o Readymag) e reduz proporcionalmente em telas menores. Margens iguais as da Home: esquerda 10.7vw, direita 9.2vw.
+   Menu vem de menu.css. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:#fff}
+body{position:relative;background:#fff;color:#000;font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.photo{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+
+.pg{--s:min(calc(100vw/1024),2px);--dyp:0;--L:10.7vw;--R:9.2vw;position:relative;width:100%;height:calc(var(--s)*(1720 + var(--dyp)));overflow:hidden}
+.e{position:absolute;top:calc(var(--s)*(var(--y) + var(--dy,0)));width:calc(var(--s)*var(--w));height:calc(var(--s)*var(--h))}
+.e.l{left:calc(var(--L) + var(--s)*var(--x,0))}
+.e.r{right:calc(var(--R) + var(--s)*var(--x,0))}
+.t{font-size:calc(var(--s)*var(--fs,16));line-height:calc(var(--s)*var(--lh,20));letter-spacing:calc(var(--s)*var(--ls,-.2));font-weight:400;font-stretch:103%;white-space:nowrap}
+.t b{font-weight:600}
+.g{color:rgba(0,0,0,.5)}
+.t a{display:inline-block}
+.d{display:inline}
+
+.logo{--y:-24;--w:104;--h:104}
+.logo img{width:100%;height:100%}
+.h1{--x:-7;--y:211;--w:904;--h:89;--fs:96;--lh:89;--ls:-2.2;font-weight:800;font-stretch:96%}
+.lede{--y:340;--w:700;--h:120;--fs:32;--lh:40;--ls:-.4}
+.photo{--y:519;--w:670;--h:461;background:#d3e0da center/cover no-repeat}
+.belief{--y:1040;--w:680;--h:200;--fs:32;--lh:40;--ls:-.4}
+.rule{--y:1340;--h:1;left:0;width:100%;background:#000}
+.cta{--y:1400;--w:460;--h:60}
+.gray{--y:1400;--w:100;--h:100;opacity:.13}
+.gray img{width:100%;height:100%}
+.c1{--y:1483;--w:202;--h:40}
+.c2{--x:234;--y:1483;--w:202;--h:40}
+.c3{--x:322;--y:1503;--w:114;--h:20}
+.c1 a,.c2 a,.c3 a{font-weight:600}
+.copy{--y:1648;--w:300;--h:15;--fs:12;--lh:15;--ls:0}
+.top{--y:1648;--w:200;--h:15;--fs:12;--lh:15;--ls:0;text-align:right}
+.top a{cursor:pointer}
+/* PT: titulo em duas linhas (OLÁ, SOU / O LUCAS.) no mesmo tamanho do original; o restante desce 94 */
+.pt .h1{--h:188;--lh:94}
+.pt .pg{--dyp:94}
+.pt .e:not(.logo):not(.h1){--dy:94}
+
+/* celular (ate 478px): canvas de 320, margens de 6vw como na Home; texto quebra naturalmente */
+@media (max-width:478px){
+  .pg{--s:calc(100vw/320);--L:6vw;--R:6vw;height:calc(var(--s)*1380)}
+  .t{white-space:normal;text-wrap:pretty}
+  .d{display:none}
+  .logo{--y:52;--w:103;--h:103}
+  .h1{--x:0;--y:197;--w:282;--h:106;--fs:54;--lh:53;--ls:-1.4}
+  .pt .h1{--h:106;--lh:53}
+  .pt .pg{--dyp:0}
+  .pt .e:not(.logo):not(.h1){--dy:0}
+  .lede{--y:343;--w:282;--h:80;--fs:16;--lh:20;--ls:-.2}
+  .photo{--y:460;--h:300;left:0;right:auto;width:100vw}
+  .belief{--y:800;--w:282;--h:120;--fs:16;--lh:20;--ls:-.2}
+  .rule{--y:982}
+  .cta{--y:1020;--w:282;--h:100}
+  .gray{--y:1180;--w:100;--h:100}
+  .c1{--y:1180;--w:282;--h:40}
+  .c2{--x:0;--y:1240;--w:202;--h:40}
+  .c3{--x:88;--y:1260;--w:114;--h:20}
+  .top{--y:1325;--w:282;--h:15;text-align:left;left:var(--L);right:auto}
+  .copy{--y:1345;--w:282;--h:15}
+}

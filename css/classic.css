@@ -1,0 +1,34 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+body{font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;font-stretch:100%}
+a{color:inherit;text-decoration:none}
+
+/* fundo: slideshow em tela cheia */
+.slides{position:fixed;inset:0}
+.slides i{position:absolute;inset:0;will-change:transform,opacity;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}
+.slides i.on{opacity:1}
+/* movimento sutil: zoom lento e deslocamento lateral, em ciclos diferentes */
+@keyframes kbZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes kbLeft{from{transform:translate3d(1.6%,0,0) scale(1.07)}to{transform:translate3d(-1.6%,0,0) scale(1.07)}}
+@keyframes kbRight{from{transform:translate3d(-1.6%,0,0) scale(1.07)}to{transform:translate3d(1.6%,0,0) scale(1.07)}}
+@keyframes kbZoomOut{from{transform:scale(1.09)}to{transform:scale(1)}}
+
+/* marca: 1/3 da altura da página, cortada no rodapé */
+.mark{position:fixed;left:10.7vw;bottom:-4.8svh;height:40.8svh;aspect-ratio:1;z-index:5}
+.mark img{width:100%;height:100%;display:block;filter:invert(1)}
+
+/* cargo */
+.role{position:fixed;right:9.2vw;bottom:11svh;z-index:5;font-weight:700;font-size:clamp(14px,1.86vw,38px);letter-spacing:-.005em;text-transform:uppercase;white-space:nowrap;line-height:1}
+
+.fade{opacity:0;animation:in 1s .3s forwards}
+@keyframes in{to{opacity:1}}
+
+@media (max-aspect-ratio:1/1){
+  .mark{left:6vw;height:36svh;bottom:-3.6svh}
+  .role{display:none}
+}
+@media (prefers-reduced-motion:reduce){.slides i{transition:none;animation:none!important}.fade{animation:none;opacity:1}}
+
+/* proteção leve das imagens */
+img,.slides,.box,.photo{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+img{pointer-events:none}

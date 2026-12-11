@@ -1,0 +1,12 @@
+SITE PORTFOLIO - Lucas Rodrigues (PT-BR principal + EN)
+
+PORTUGUES (raiz, abre primeiro)   INGLES (pasta en/)
+index.html                        en/index.html              Home no estilo original do Readymag
+about.html                        en/about.html              Sobre
+home-tipografica.html             en/home-tipografica.html   Home alternativa (tipografica)
+
+- O site SEMPRE abre em portugues. O ingles e acessado pelo seletor PT / EN no menu (ao lado de TRABALHOS).
+- Imagens (pasta img/): compartilhadas pelas duas versoes. Nomes do slideshow em js/slideshow.js (lista FILES).
+- Textos: edite os arquivos .html de cada idioma.
+- css/menu.css controla o menu (posicao, tamanho e peso) das paginas Home e Sobre.
+- Fontes embutidas em fonts/ (Archivo e Playfair Display, licenca livre).
