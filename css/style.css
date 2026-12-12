@@ -23,8 +23,9 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 .h1{--x:-7;--y:211;--w:904;--h:89;--fs:96;--lh:89;--ls:-2.2;font-weight:800;font-stretch:96%}
 .lede{--y:340;--w:700;--h:120;--fs:32;--lh:40;--ls:-.4}
 .photo{--y:519;--w:670;--h:461;background:#d3e0da center/cover no-repeat;overflow:hidden}
-/* camada da foto um pouco maior que a moldura, para poder se mover (ver js/parallax.js) */
-.photo::before{content:"";position:absolute;left:0;right:0;top:-11%;bottom:-11%;background:inherit;transform:translate3d(0,var(--py,0%),0);will-change:transform}
+/* camada da foto um pouco maior que a moldura, para poder se mover (ver js/parallax.js: modo zoom ou slide) */
+.photo::before{content:"";position:absolute;left:0;right:0;top:-11%;bottom:-11%;background:inherit;transform:translate3d(0,var(--py,0%),0) scale(var(--sc,1));will-change:transform}
+.photo.pz::before{top:0;bottom:0}
 .belief{--y:1040;--w:680;--h:200;--fs:32;--lh:40;--ls:-.4}
 .rule{--y:1340;--h:1;left:0;width:100%;background:#000}
 .cta{--y:1400;--w:460;--h:60}
