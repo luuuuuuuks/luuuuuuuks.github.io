@@ -27,6 +27,8 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 
 /* ---------- modo cartoes ---------- */
 .m-cards .list>li{position:sticky;top:0;height:100svh;overflow:hidden}
+/* iPhone: com a barra do Safari recolhida a tela fica maior que 100svh; este espaco impede que o proximo card (ou a barra do Behance) apareca antes do scroll */
+.m-cards .list>li+li{margin-top:calc(100lvh - 100svh)}
 .m-cards .list>li:first-child{background:transparent}
 .m-cards .w{position:absolute;left:10.7vw;right:9.2vw;top:5.2vw;bottom:1.6vw;border-radius:clamp(8px,1.1vw,22px);overflow:hidden;background:#111;transform-origin:50% 100%;will-change:transform;cursor:pointer}
 .w .cv{position:absolute;inset:0;overflow:hidden;container-type:size}

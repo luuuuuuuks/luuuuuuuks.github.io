@@ -87,7 +87,9 @@
   function update(){
     raf=0;if(!alive)return;
     var cards=b.classList.contains('m-cards');
-    var h=innerHeight,y=scrollY;
+    var Hs=items[0]?items[0].offsetHeight:innerHeight,                       // altura de um bloco (100svh)
+        h=Hs+(items[1]?(parseFloat(getComputedStyle(items[1]).marginTop)||0):0),   // distancia entre blocos (no iPhone inclui a barra recolhida do Safari)
+        y=scrollY;
     var endLi=d.querySelector('.list>li.end');
     var tt=d.querySelector('.ttl');
     if(tt){if(cards&&!reduce){var k=clamp(y/(h*.16));tt.style.opacity=(1-k).toFixed(3);tt.style.visibility=k>=1?'hidden':'';tt.style.transform='translateY('+(y*.32).toFixed(1)+'px)'}else{tt.style.opacity='';tt.style.visibility='';tt.style.transform=''}}
@@ -107,7 +109,7 @@
       if(last){
         w.style.bottom='';var nb=parseFloat(getComputedStyle(w).bottom)||0;
         var gap=endLi.getBoundingClientRect().top;
-        w.style.bottom=Math.max(nb,Math.min(h-gap,endLi.offsetHeight))+'px';   // (o rodape sobe junto: o card nao continua encolhendo)
+        w.style.bottom=Math.max(nb,Math.min(Hs-gap,endLi.offsetHeight))+'px';   // (o rodape sobe junto: o card nao continua encolhendo)
         w.style.transform='';w.style.setProperty('--d',0);w.style.opacity='';
       }else{
         w.style.transform='scale('+(1-out*.07).toFixed(4)+')';
