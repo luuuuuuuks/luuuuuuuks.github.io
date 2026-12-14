@@ -10,3 +10,8 @@ home-tipografica.html             en/home-tipografica.html   Home alternativa (t
 - Textos: edite os arquivos .html de cada idioma.
 - css/menu.css controla o menu (posicao, tamanho e peso) das paginas Home e Sobre.
 - Fontes embutidas em fonts/ (Archivo e Playfair Display, licenca livre).
+
+TRABALHOS (trabalhos.html / en/trabalhos.html)
+- Pagina com 6 cards de projetos (capas em img/trabalhos/: 01-unimed-super-heroi, 02-portal-publicidade, 03-lg-xboom, 04-gavio, 05-lg-ultragear, 06-unimed-novo-comeco) que levam ao Behance, e uma barra final "Veja mais no Behance".
+- Estilo: css/works.css. Animacoes, parallax do mouse e parada a cada card: js/works.js.
+- Para trocar uma capa, substitua o JPG com o mesmo nome (16:9, ~2400 px de largura).
