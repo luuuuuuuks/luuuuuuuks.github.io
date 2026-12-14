@@ -4,7 +4,7 @@
   var d=document,de=d.documentElement;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   var big=d.querySelector('.big'),lt=d.querySelector('.lt'),ct=d.querySelector('.ct');
-  var form=d.querySelector('.form'),thanks=d.querySelector('.thanks');
+  var form=d.querySelector('.form');
   if(!big||!form)return;
   var stops=[];
 
@@ -57,12 +57,31 @@
   }
 
   /* envio: pelo servico do formulario (FormSubmit) -> e-mail para luksrdgs@gmail.com.
-     Em teste local (arquivo ou localhost) o envio e apenas simulado. */
-  var simulate=location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
+     Fora do site publicado (previas, testes) o envio e apenas simulado. */
+  var simulate=!/(^|\.)lucasrodrigues\.art\.br$|\.github\.io$/.test(location.hostname);   // so envia de verdade no site publicado; em qualquer previa/teste apenas simula
   var btn=form.querySelector('.send'),tx=btn.querySelector('.tx'),status=form.querySelector('.status');
+  var sentTimer=0;
   function done(){
-    form.hidden=true;thanks.hidden=false;
-    var t=thanks.querySelector('.ok');t.setAttribute('tabindex','-1');t.focus({preventScroll:true});
+    /* o botao encolhe ate virar um circulo branco com o "check" vazado; o texto de agradecimento aparece abaixo */
+    var r=btn.getBoundingClientRect();
+    btn.style.width=r.width+'px';btn.style.height=r.height+'px';void btn.offsetWidth;   // fixa o tamanho atual para poder animar ate o circulo
+    btn.setAttribute('aria-label',form.getAttribute('data-sent-label'));
+    btn.classList.add('ok');btn.style.width=r.height+'px';form.classList.add('sent');
+    sentTimer=setTimeout(function(){btn.classList.add('ic')},reduce?0:480);
+    status.innerHTML='';
+    var t=d.createElement('span'),p=d.createElement('span'),again=d.createElement('button');
+    t.className='okt';t.textContent=form.getAttribute('data-ok-t');
+    p.className='okp';p.textContent=form.getAttribute('data-ok-p');
+    again.className='again';again.type='button';again.textContent=form.getAttribute('data-again');
+    status.appendChild(t);status.appendChild(p);status.appendChild(again);
+    again.addEventListener('click',reset);
+  }
+  function reset(){
+    clearTimeout(sentTimer);
+    form.reset();ta.style.height='';status.textContent='';
+    btn.classList.remove('ok','ic');btn.style.width='';btn.style.height='';btn.removeAttribute('aria-label');
+    btn.disabled=false;tx.textContent=form.getAttribute('data-send');form.classList.remove('sent');
+    form.elements.name.focus();
   }
   function fail(){
     status.textContent=form.getAttribute('data-fail')+' ';
@@ -77,15 +96,11 @@
     btn.disabled=true;tx.textContent=form.getAttribute('data-sending');
     if(simulate){setTimeout(done,900);return}
     var fd=new FormData(form);
-    fetch(form.getAttribute('data-endpoint'),{method:'POST',body:fd,headers:{'Accept':'application/json'}})
+    var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(over)return;over=true;if(ctl)ctl.abort();fail()},15000),over=false;   // sem resposta em 15 s: avisa em vez de ficar em "Enviando…"
+    fetch(form.getAttribute('data-endpoint'),{method:'POST',body:fd,headers:{'Accept':'application/json'},signal:ctl?ctl.signal:undefined})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-      .then(function(x){(x.ok&&(x.j.success===true||x.j.success==='true'))?done():fail()})
-      .catch(fail);
+      .then(function(x){clearTimeout(tm);if(over)return;over=true;(x.ok&&(x.j.success===true||x.j.success==='true'))?done():fail()})
+      .catch(function(){clearTimeout(tm);if(over)return;over=true;fail()});
   });
-  thanks.querySelector('.again').addEventListener('click',function(){
-    form.reset();ta.style.height='';thanks.hidden=true;form.hidden=false;btn.disabled=false;tx.textContent=form.getAttribute('data-send');
-    form.elements.name.focus();
-  });
-
   window.__cfx=function(){stops.forEach(function(f){f()});de.classList.remove('fx','go');window.__cfx=null};
 })();

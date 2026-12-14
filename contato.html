@@ -28,7 +28,7 @@
     </aside>
     <div class="formwrap">
       <form class="form" novalidate method="post" action="https://formsubmit.co/ajax/luksrdgs@gmail.com" data-endpoint="https://formsubmit.co/ajax/luksrdgs@gmail.com"
-            data-sending="Enviando…" data-send="Enviar" data-fail="Não foi possível enviar agora. Escreva direto para"
+            data-sending="Enviando…" data-send="Enviar" data-fail="Não foi possível enviar agora. Escreva direto para" data-ok-t="Mensagem enviada." data-ok-p="Obrigado pelo contato! Respondo assim que possível." data-again="Enviar outra mensagem" data-sent-label="Mensagem enviada."
             data-e-name="Informe seu nome." data-e-email="Informe um e-mail válido." data-e-msg="Escreva uma mensagem (mínimo 10 caracteres).">
         <input type="hidden" name="_subject" value="Novo contato pelo site (PT)">
         <input type="hidden" name="_template" value="table">
@@ -42,14 +42,9 @@
         <label class="fld rv"><span>Conte sobre o projeto (obrigatório)</span><textarea name="message" rows="1" required></textarea></label>
         <p class="msg" data-for="message" hidden></p>
         <p class="note rv">Ao enviar, você concorda que eu use seus dados apenas para responder a esta mensagem.</p>
-        <div class="act rv"><button class="send" type="submit"><span class="tx">Enviar</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="act rv"><button class="send" type="submit"><span class="tx">Enviar</span> <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="okic" viewBox="0 0 24 24" aria-hidden="true"><mask id="ckm" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path class="ckp" d="M5 12.5l4.6 4.6L19 7.7" fill="none" stroke="#000" stroke-width="3.5" stroke-linejoin="miter" stroke-linecap="butt" pathLength="1"/></mask><circle cx="12" cy="12" r="12" fill="#fff" mask="url(#ckm)"/></svg></button></div>
         <p class="status" role="status" aria-live="polite"></p>
       </form>
-      <div class="thanks" hidden>
-        <p class="ok">Mensagem enviada.</p>
-        <p>Obrigado pelo contato! Respondo assim que possível.</p>
-        <button class="again" type="button">Enviar outra mensagem</button>
-      </div>
     </div>
   </div>
 </main>

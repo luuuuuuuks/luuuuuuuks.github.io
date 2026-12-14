@@ -28,7 +28,7 @@
     </aside>
     <div class="formwrap">
       <form class="form" novalidate method="post" action="https://formsubmit.co/ajax/luksrdgs@gmail.com" data-endpoint="https://formsubmit.co/ajax/luksrdgs@gmail.com"
-            data-sending="Sending…" data-send="Send" data-fail="Could not send right now. Please write directly to"
+            data-sending="Sending…" data-send="Send" data-fail="Could not send right now. Please write directly to" data-ok-t="Message sent." data-ok-p="Thanks for reaching out! I will reply as soon as possible." data-again="Send another message" data-sent-label="Message sent."
             data-e-name="Please enter your name." data-e-email="Please enter a valid email." data-e-msg="Please write a message (at least 10 characters).">
         <input type="hidden" name="_subject" value="New contact from the website (EN)">
         <input type="hidden" name="_template" value="table">
@@ -42,14 +42,9 @@
         <label class="fld rv"><span>Tell me about the project (required)</span><textarea name="message" rows="1" required></textarea></label>
         <p class="msg" data-for="message" hidden></p>
         <p class="note rv">By sending, you agree that I use your data only to reply to this message.</p>
-        <div class="act rv"><button class="send" type="submit"><span class="tx">Send</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="act rv"><button class="send" type="submit"><span class="tx">Send</span> <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="okic" viewBox="0 0 24 24" aria-hidden="true"><mask id="ckm" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path class="ckp" d="M5 12.5l4.6 4.6L19 7.7" fill="none" stroke="#000" stroke-width="3.5" stroke-linejoin="miter" stroke-linecap="butt" pathLength="1"/></mask><circle cx="12" cy="12" r="12" fill="#fff" mask="url(#ckm)"/></svg></button></div>
         <p class="status" role="status" aria-live="polite"></p>
       </form>
-      <div class="thanks" hidden>
-        <p class="ok">Message sent.</p>
-        <p>Thanks for reaching out! I will reply as soon as possible.</p>
-        <button class="again" type="button">Send another message</button>
-      </div>
     </div>
   </div>
 </main>
