@@ -33,7 +33,7 @@
 
   /* roda do mouse / trackpad: cada gesto leva ao proximo card, com uma pequena parada; um novo gesto continua a descida.
      (toque e teclado usam a trava nativa do CSS) */
-  var anim=0,lastW=0,lastAbs=0,sraf=0;
+  var anim=0,lastW=0,sraf=0,animEnd=0,hist=[];
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
   function go(dir){
     var y=scrollY,to=null,i;
@@ -46,7 +46,7 @@
       if(!alive){return}
       var k=Math.min(1,(now-t0)/dur);
       scrollTo(0,from+(to-from)*ease(k));
-      if(k<1){sraf=requestAnimationFrame(f)}else{anim=0;sraf=0;de.style.scrollSnapType='';de.style.scrollBehavior=''}
+      if(k<1){sraf=requestAnimationFrame(f)}else{anim=0;sraf=0;animEnd=performance.now();de.style.scrollSnapType='';de.style.scrollBehavior=''}
     })(t0);
   }
   function onWheel(e){
@@ -54,10 +54,14 @@
     var dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
     if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
     e.preventDefault();
-    var now=performance.now(),a=Math.abs(dy),gap=now-lastW,prev=lastAbs;
-    lastW=now;lastAbs=a;
-    if(anim||a<4)return;
-    if(gap>90||(a>prev*1.8&&a>30))go(dy>0?1:-1);    // pausa ou aceleracao = novo gesto; a inercia do gesto anterior e ignorada
+    var now=performance.now(),a=Math.abs(dy),gap=now-lastW;
+    lastW=now;
+    if(gap>160)hist=[];                    // pausa: o historico recomeca
+    var recent=hist.length?Math.min.apply(null,hist):0;
+    hist.push(a);if(hist.length>8)hist.shift();
+    if(anim||now-animEnd<450)return;       // durante a parada, a inercia do gesto anterior e descartada
+    // novo gesto = primeiro movimento depois de uma pausa real, ou uma aceleracao nitida (nao a cauda da inercia)
+    if(a>=8&&(hist.length<=3||(a>=45&&a>recent*2.6)))go(dy>0?1:-1);
   }
   function clamp(v){return v<0?0:v>1?1:v}
   function update(){
@@ -74,7 +78,7 @@
       var inn=clamp(1-(top-y)/h);          // 0..1 enquanto este cartao entra
       if(!cards||reduce){
         w.classList.add('in');
-        if(li!==endLi){w.style.transform='';w.style.bottom='';w.style.setProperty('--d',0);w.style.setProperty('--z',1)}
+        if(li!==endLi){w.style.opacity='';w.style.transform='';w.style.bottom='';w.style.setProperty('--d',0);w.style.setProperty('--z',1)}
         return;
       }
       if(li===endLi){var et=li.getBoundingClientRect().top;if(et<h*.97)w.classList.add('in');else if(et>h*1.02)w.classList.remove('in');return}
@@ -84,10 +88,11 @@
         w.style.bottom='';var nb=parseFloat(getComputedStyle(w).bottom)||0;
         var gap=endLi.getBoundingClientRect().top;
         w.style.bottom=Math.max(nb,h-gap)+'px';
-        w.style.transform='';w.style.setProperty('--d',0);
+        w.style.transform='';w.style.setProperty('--d',0);w.style.opacity='';
       }else{
         w.style.transform='scale('+(1-out*.07).toFixed(4)+')';
         w.style.setProperty('--d',(out*.55).toFixed(3));
+        w.style.opacity=out>.5?String(+(1-clamp((out-.5)/.3)).toFixed(3)):'';
       }
       w.style.setProperty('--z',(1+.14*(1-inn)).toFixed(4));
       w.style.setProperty('--sx',((1-inn)-out*.7).toFixed(3));   // vertical: a capa desliza de lado e assenta com a marca no centro
