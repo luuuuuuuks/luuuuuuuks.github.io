@@ -43,11 +43,10 @@
     if(!on){if(snaps){snaps.remove();snaps=null}return}
     if(!snaps){snaps=d.createElement('div');snaps.className='snaps';snaps.setAttribute('aria-hidden','true');b.appendChild(snaps)}
     ys=[0];var endLi=d.querySelector('.list>li.end');
-    items.forEach(function(li){if(li!==endLi)ys.push(li.offsetTop)});
+    var Lb=(d.querySelector('.list')||{}).offsetTop||0,pitch=(items[0]?items[0].offsetHeight:innerHeight)+(items[1]?(parseFloat(getComputedStyle(items[1]).marginTop)||0):0);
+    items.forEach(function(li,i){if(li!==endLi)ys.push(Math.round(Lb+i*pitch))});   // posicoes naturais (nao o offsetTop do sticky)
     var max=Math.max(0,d.documentElement.scrollHeight-innerHeight);
-    if(endLi){var A=Math.round(endLi.offsetTop+endLi.offsetHeight-innerHeight);       // ultimo card + barra do Behance na mesma tela
-      if(A>ys[ys.length-1]+2&&A<=max)ys.push(A)}
-    if(endLi&&max>ys[ys.length-1]+2)ys.push(max);          // posicao final: rodape
+    if(endLi&&max>ys[ys.length-1]+2)ys.push(max);          // depois do ultimo projeto vai direto para o fim: barra do Behance + rodape
     snaps.innerHTML=ys.map(function(v){return '<i style="top:'+Math.round(v)+'px"></i>'}).join('');
   }
 
@@ -89,14 +88,15 @@
     var cards=b.classList.contains('m-cards');
     var Hs=items[0]?items[0].offsetHeight:innerHeight,                       // altura de um bloco (100svh)
         h=Hs+(items[1]?(parseFloat(getComputedStyle(items[1]).marginTop)||0):0),   // distancia entre blocos (no iPhone inclui a barra recolhida do Safari)
-        y=scrollY;
+        y=scrollY,base=(d.querySelector('.list')||{}).offsetTop||0;
     var endLi=d.querySelector('.list>li.end');
     var tt=d.querySelector('.ttl');
     if(tt){if(cards&&!reduce){var k=clamp(y/(h*.16));tt.style.opacity=(1-k).toFixed(3);tt.style.visibility=k>=1?'hidden':'';tt.style.transform='translateY('+(y*.32).toFixed(1)+'px)'}else{tt.style.opacity='';tt.style.visibility='';tt.style.transform=''}}
     items.forEach(function(li,i){
       var w=li.firstElementChild;
-      var top=li.offsetTop;
-      var out=clamp((y-top)/h);            // 0..1 enquanto o proximo cartao cobre este
+      var top=base+i*h;   // posicao natural do bloco (offsetTop de um sticky muda quando a lista termina)
+      var lastC=endLi&&i===items.indexOf(endLi)-1;      // ultimo projeto: a barra do Behance e o rodape o cobrem ate o fim da pagina
+      var out=lastC?clamp((y-top)/Math.max(1,d.documentElement.scrollHeight-innerHeight-top)):clamp((y-top)/h);            // 0..1 enquanto o proximo cartao cobre este
       var inn=clamp(1-(top-y)/h);          // 0..1 enquanto este cartao entra
       if(!cards||reduce){
         w.classList.add('in');
@@ -105,17 +105,10 @@
       }
       if(li===endLi){var et=li.getBoundingClientRect().top;if(et<h*.97)w.classList.add('in');else if(et>h*1.02)w.classList.remove('in');return}
       if(inn>.5)w.classList.add('in');else if(inn<.12)w.classList.remove('in');   // textos entram quando o cartao chega; saem quando ele volta
-      var last=endLi&&i===items.indexOf(endLi)-1;      // ultimo projeto: encolhe para caber a barra do Behance na mesma tela
-      if(last){
-        w.style.bottom='';var nb=parseFloat(getComputedStyle(w).bottom)||0;
-        var gap=endLi.getBoundingClientRect().top;
-        w.style.bottom=Math.max(nb,Math.min(Hs-gap,endLi.offsetHeight))+'px';   // (o rodape sobe junto: o card nao continua encolhendo)
-        w.style.transform='';w.style.setProperty('--d',0);w.style.opacity='';
-      }else{
-        w.style.transform='scale('+(1-out*.07).toFixed(4)+')';
-        w.style.setProperty('--d',(out*.55).toFixed(3));
-        w.style.opacity=out>.985?'0':'';   // so some quando o proximo cartao ja o cobre por inteiro
-      }
+      if(lastC)w.style.bottom='';
+      w.style.transform='scale('+(1-out*.07).toFixed(4)+')';
+      w.style.setProperty('--d',(out*.55).toFixed(3));
+      w.style.opacity=out>.985?'0':'';   // so some quando o proximo cartao ja o cobre por inteiro
       w.style.setProperty('--z',(1+.14*(1-inn)).toFixed(4));
       w.style.setProperty('--sx',((1-inn)-out*.7).toFixed(3));   // vertical: a capa desliza de lado e assenta com a marca no centro
     });
