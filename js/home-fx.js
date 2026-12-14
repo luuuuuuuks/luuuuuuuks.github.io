@@ -26,7 +26,8 @@
   de.classList.add('rdy');
   // espera a fonte (evita a troca de fonte no meio da animacao), no maximo 700 ms
   var started=false;
-  function go(){if(started)return;started=true;requestAnimationFrame(function(){requestAnimationFrame(function(){de.classList.add('go')})})}
+  function go(){if(started)return;if(de.classList.contains('ld'))return;started=true;requestAnimationFrame(function(){requestAnimationFrame(function(){de.classList.add('go')})})}
   try{Promise.race([d.fonts.load('700 20px Archivo'),new Promise(function(r){setTimeout(r,700)})]).then(go,go)}catch(e){go()}
   setTimeout(go,900);
+  window.addEventListener('ld:out',function(){go()});
 })();
