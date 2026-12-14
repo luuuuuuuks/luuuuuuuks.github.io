@@ -95,3 +95,11 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 .fx .gray.in{opacity:.13}
 .fx .brands img{opacity:0;transform:translateY(.9vw) scale(.94);transition:opacity .9s ease calc(var(--n,0) * .045s + var(--d0,0s)),transform 1.1s cubic-bezier(.16,.84,.24,1) calc(var(--n,0) * .045s + var(--d0,0s))}
 .fx .brands.in img{opacity:1;transform:none}
+
+/* celular: a marca fica cortada no topo como na versao horizontal; o conteudo sobe para ocupar o espaco */
+@media (max-width:478px){
+  .pg{--up:-70;height:calc(var(--s)*(1310 + var(--dyp) + var(--bp,0)))}
+  .logo{--y:-24}
+  .h1,.pt .h1{--y:127}
+  .e:not(.logo):not(.h1),.pt .e:not(.logo):not(.h1){--dy:var(--up)}
+}

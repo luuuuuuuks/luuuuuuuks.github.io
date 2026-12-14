@@ -66,7 +66,7 @@
     var h=innerHeight,y=scrollY;
     var endLi=d.querySelector('.list>li.end');
     var tt=d.querySelector('.ttl');
-    if(tt){if(cards&&!reduce){tt.style.opacity=(1-clamp(y/(h*.4))).toFixed(3);tt.style.transform='translateY('+(y*.32).toFixed(1)+'px)'}else{tt.style.opacity='';tt.style.transform=''}}
+    if(tt){if(cards&&!reduce){var k=clamp(y/(h*.16));tt.style.opacity=(1-k).toFixed(3);tt.style.visibility=k>=1?'hidden':'';tt.style.transform='translateY('+(y*.32).toFixed(1)+'px)'}else{tt.style.opacity='';tt.style.visibility='';tt.style.transform=''}}
     items.forEach(function(li,i){
       var w=li.firstElementChild;
       var top=li.offsetTop;
@@ -90,6 +90,7 @@
         w.style.setProperty('--d',(out*.55).toFixed(3));
       }
       w.style.setProperty('--z',(1+.14*(1-inn)).toFixed(4));
+      w.style.setProperty('--sx',((1-inn)-out*.7).toFixed(3));   // vertical: a capa desliza de lado e assenta com a marca no centro
     });
     if(cards&&!reduce)px();
   }

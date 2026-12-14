@@ -17,7 +17,7 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 .intro{--s:min(calc(100vw/1024),2px);position:relative;height:calc(var(--s)*150)}
 .logo{position:absolute;left:10.7vw;top:calc(var(--s)*-24);width:calc(var(--s)*104);height:calc(var(--s)*104)}
 .logo img{width:100%;height:100%;display:block;filter:invert(1)}
-.ttl{position:absolute;left:calc(10.7vw + var(--s)*-2);top:calc(var(--s)*116 + 5.2vw);-webkit-mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.22) 100%);mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.22) 100%);will-change:transform,opacity;font-weight:800;font-stretch:96%;font-size:calc(var(--s)*43.2);line-height:calc(var(--s)*40.5);letter-spacing:calc(var(--s)*-.99);text-transform:uppercase;white-space:nowrap}
+.ttl{position:absolute;left:10.7vw;clip-path:inset(-25% -6% -25% 0);top:calc(var(--s)*116 + 5.2vw);-webkit-mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.22) 100%);mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.22) 100%);will-change:transform,opacity;font-weight:800;font-stretch:96%;font-size:calc(var(--s)*43.2);line-height:calc(var(--s)*40.5);letter-spacing:calc(var(--s)*-.99);text-transform:uppercase;white-space:nowrap}
 
 
 
@@ -29,12 +29,12 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 .m-cards .list>li{position:sticky;top:0;height:100svh;background:#000;overflow:hidden}
 .m-cards .list>li:first-child{background:transparent}
 .m-cards .w{position:absolute;left:10.7vw;right:9.2vw;top:5.2vw;bottom:1.6vw;border-radius:clamp(8px,1.1vw,22px);overflow:hidden;background:#111;transform-origin:50% 100%;will-change:transform;cursor:pointer}
-.w .cv{position:absolute;inset:0;overflow:hidden}
+.w .cv{position:absolute;inset:0;overflow:hidden;container-type:size}
 .px{position:absolute;inset:-4%;transform:translate3d(var(--mx,0px),var(--my,0px),0);will-change:transform}
 .w .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(var(--z,1));transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .w:hover .cv img{transform:scale(calc(var(--z,1) * 1.035))}
-.w .dim{position:absolute;inset:0;background:#000;opacity:var(--d,0);pointer-events:none}
-.w .sc{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0)) bottom/100% 62% no-repeat,linear-gradient(to bottom,rgba(0,0,0,.34),rgba(0,0,0,0)) top/100% 18% no-repeat;pointer-events:none}
+.w .dim{position:absolute;inset:-1px;background:#000;opacity:var(--d,0);pointer-events:none}
+.w .sc{position:absolute;inset:-1px;background:linear-gradient(to top,rgba(0,0,0,.72) 0,rgba(0,0,0,0) 62%),linear-gradient(to bottom,rgba(0,0,0,.34) 0,rgba(0,0,0,0) 18%);pointer-events:none}
 .w .n,.w .c{position:absolute;top:1.6vw;font-weight:700;font-size:clamp(11px,1.074vw,22px);letter-spacing:.01em;text-transform:uppercase;line-height:1}
 .w .n{left:1.8vw}.w .c{right:1.8vw}
 .w .t{position:absolute;left:1.8vw;bottom:2.4vw;right:22vw}
@@ -94,9 +94,9 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 /* ---------- vertical / celular ---------- */
 @media (max-aspect-ratio:1/1){
   .bar{height:12vw}
-  .intro{--s:calc(100vw/320);height:calc(var(--s)*170)}
-  .logo{left:6vw;top:calc(var(--s)*52);width:calc(var(--s)*103);height:calc(var(--s)*103)}
-  .ttl{left:calc(6vw - var(--s)*.5);top:calc(var(--s)*189);font-size:calc(var(--s)*24.3);line-height:calc(var(--s)*24);letter-spacing:calc(var(--s)*-.52)}
+  .intro{--s:calc(100vw/320);height:calc(var(--s)*100)}
+  .logo{left:6vw;top:calc(var(--s)*-24);width:calc(var(--s)*103);height:calc(var(--s)*103)}
+  .ttl{left:6vw;top:calc(var(--s)*119);font-size:calc(var(--s)*24.3);line-height:calc(var(--s)*24);letter-spacing:calc(var(--s)*-.52)}
   .m-cards .w{left:6vw;right:6vw;top:12vw;bottom:4vw;border-radius:10px}
   .w .n{top:4vw;left:4.5vw;font-size:clamp(10px,2.8vw,13px)}.w .c{top:4vw;right:4.5vw;font-size:clamp(10px,2.8vw,13px)}
   .w .t{left:4.5vw;right:4.5vw;bottom:17vw}
@@ -113,3 +113,9 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
   .m-grid .w .n{font-size:clamp(11px,3.2vw,15px)}
 }
 @media (prefers-reduced-motion:reduce){.w .cv img{transition:none}html{scroll-snap-type:none}}
+
+/* versao vertical: a capa e recortada com a MARCA no centro (--fx = posicao horizontal da marca, 0..1) e o parallax so a desliza de leve ate assentar */
+@media (max-aspect-ratio:1/1){
+  .m-cards .px{transform:translate3d(calc(var(--sx,0) * 3cqw),0,0)}
+  .m-cards .w .cv img{object-position:clamp(calc(108cqw - 192cqh),calc(54cqw - var(--fx,.5) * 192cqh),0px) 50%}
+}

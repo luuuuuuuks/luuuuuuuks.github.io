@@ -19,3 +19,38 @@
 @media (max-aspect-ratio:1/1){
   .fs{top:calc(5vw + 24px);left:6vw;width:clamp(11px,3.2vw,15px);height:clamp(11px,3.2vw,15px)}
 }
+
+/* ---------- versao vertical: o menu vira um icone (3 barras) que abre em cascata (js/menu.js) ---------- */
+.burger,.mnav{display:none}
+.about .mnav{--mbg:#fff;--mfg:#000}
+@media (max-aspect-ratio:1/1){
+  .mm .menu>a,.mm .menu>.lang{display:none}
+  html.mm .menu{z-index:30;gap:0}
+  .burger{display:block;position:relative;z-index:2;width:12vw;height:12vw;margin:-4.4vw -3vw 0 0;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .burger{--w:clamp(24px,7.4vw,34px);--t:clamp(3px,1vw,4.4px);--p:calc(var(--t) * 2.1)}
+  .burger i{position:absolute;left:calc(50% - var(--w) / 2);top:calc(50% - var(--t) / 2);width:var(--w);height:var(--t);background:currentColor;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .25s}
+  .burger i:nth-child(1){transform:translateY(calc(var(--p) * -1))}
+  .burger i:nth-child(3){transform:translateY(var(--p))}
+  .burger:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+  .mopen .burger i:nth-child(1){transform:rotate(45deg)}
+  .mopen .burger i:nth-child(2){opacity:0}
+  .mopen .burger i:nth-child(3){transform:rotate(-45deg)}
+
+  html.mopen,html.mopen body{overflow:hidden;touch-action:none}
+  .mnav{display:flex;flex-direction:column;justify-content:space-between;position:fixed;inset:0;z-index:1;padding:24vw 6vw 9vw;background:var(--mbg,#000);color:var(--mfg,#fff);
+    clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .6s cubic-bezier(.77,0,.18,1),visibility 0s .6s}
+  .mopen .mnav{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .75s cubic-bezier(.77,0,.18,1),visibility 0s}
+  .mnav ul{list-style:none;margin:0;padding:0}
+  .mnav li{position:relative}
+  .mnav li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:currentColor;opacity:.35;transform:scaleX(0);transform-origin:left center;transition:transform .3s ease}
+  .mopen .mnav li::before{transform:none;transition:transform 1s cubic-bezier(.16,.84,.24,1) calc(.25s + var(--i) * .09s)}
+  .mnav .mi{display:block;overflow:hidden;padding:2.4vw 0 2.8vw}
+  .mnav .mt{display:block;font-size:clamp(34px,13vw,84px);font-weight:800;font-stretch:96%;line-height:1;letter-spacing:-.03em;text-transform:uppercase;transform:translateY(118%);transition:transform .35s ease}
+  .mopen .mnav .mt{transform:none;transition:transform 1s cubic-bezier(.16,.84,.24,1) calc(.3s + var(--i) * .09s)}
+  .mnav .mi:hover{opacity:1}
+  .mnav .ml{font-size:clamp(12px,3.6vw,16px);font-weight:700;letter-spacing:.04em;opacity:0;transform:translateY(2vw);transition:opacity .25s,transform .25s}
+  .mopen .mnav .ml{opacity:1;transform:none;transition:opacity .8s ease .65s,transform 1s cubic-bezier(.16,.84,.24,1) .65s}
+  .mnav .ml a{opacity:.5}
+  .mnav .ml a[aria-current],.mnav .ml a:hover{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.mnav,.mnav *,.burger i{transition:none!important}}
