@@ -77,3 +77,21 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
   .top{--y:1325;--w:282;--h:15;text-align:left;left:var(--L);right:auto}
   .copy{--y:1345;--w:282;--h:15}
 }
+
+/* ---------- efeitos de entrada e parallax (js/about-fx.js; sem JS a pagina aparece normalmente) ---------- */
+.photo::before{left:-3.5%;right:-3.5%;transform:translate3d(var(--mx,0%),calc(var(--py,0%) + var(--my,0%)),0) scale(var(--sc,1))}
+.photo.pz::before{top:-3.5%;bottom:-3.5%}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.18em 0 .1em;margin:-.18em 0 -.1em}
+.wd>span{display:inline-block}
+.fx .wd>span{transform:translateY(120%);transition:transform 1.05s cubic-bezier(.16,.84,.24,1) calc(min(var(--i),16) * .05s + var(--d0,0s))}
+.fx .in .wd>span,.fx .wd.in>span{transform:none}
+.fx .logo{opacity:0;transition:opacity 1.2s ease var(--d0,0s)}
+.fx .logo.in{opacity:1}
+.fx .photo{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.77,0,.18,1) var(--d0,0s)}
+.fx .photo.in{clip-path:inset(0 0 0 0)}
+.fx .rule{transform:scaleX(0);transform-origin:left center;transition:transform 1.4s cubic-bezier(.16,.84,.24,1) var(--d0,0s)}
+.fx .rule.in{transform:none}
+.fx .gray{opacity:0;transition:opacity 1.6s ease var(--d0,0s)}
+.fx .gray.in{opacity:.13}
+.fx .brands img{opacity:0;transform:translateY(.9vw) scale(.94);transition:opacity .9s ease calc(var(--n,0) * .045s + var(--d0,0s)),transform 1.1s cubic-bezier(.16,.84,.24,1) calc(var(--n,0) * .045s + var(--d0,0s))}
+.fx .brands.in img{opacity:1;transform:none}

@@ -32,3 +32,20 @@ a{color:inherit;text-decoration:none}
 /* proteção leve das imagens */
 img,.slides,.box,.photo{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 img{pointer-events:none}
+
+/* ---------- animacao de abertura (js/home-fx.js; sem JS tudo aparece normalmente) ---------- */
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em 0 .12em;margin:-.2em 0 -.12em}
+.wd>span{display:inline-block}
+@keyframes hfxSafe{to{opacity:1}}
+@keyframes hfxFs{from{opacity:0}}
+/* escondido ate o JS preparar as palavras (se o JS falhar, aparece sozinho depois de 2s) */
+.hfx:not(.rdy) .menu,.hfx:not(.rdy) .role,.hfx:not(.rdy) .mark{opacity:0;animation:hfxSafe .01s 2s forwards}
+.hfx.rdy .role.fade{animation:none;opacity:1}
+.hfx.rdy .mark.fade{animation:none;opacity:1;transform:translate3d(0,62%,0)}
+.hfx.rdy .wd>span{transform:translateY(120%)}
+.hfx.rdy .menu .lang{opacity:0;transform:translateY(.8vw)}
+.hfx.go .wd>span{transform:none;transition:transform 1.1s cubic-bezier(.16,.84,.24,1) calc(var(--d,0) * 1s)}
+.hfx.go .menu .lang{opacity:1;transform:none;transition:opacity .9s ease .15s,transform 1.1s cubic-bezier(.16,.84,.24,1) .15s}
+.hfx.go .mark.fade{transform:none;transition:transform 1.6s cubic-bezier(.16,.84,.24,1) .2s}
+.hfx.go .fs{animation:hfxFs 1s 1.5s backwards}
+@media (prefers-reduced-motion:reduce){.hfx .menu,.hfx .role,.hfx .mark{opacity:1!important;animation:none!important;transform:none!important}.hfx .wd>span,.hfx .menu .lang{transform:none!important;transition:none!important;opacity:1!important}}
