@@ -62,23 +62,27 @@
   var btn=form.querySelector('.send'),tx=btn.querySelector('.tx'),status=form.querySelector('.status');
   var sentTimer=0;
   function done(){
-    /* o botao encolhe ate virar um circulo branco com o "check" vazado; o texto de agradecimento aparece abaixo */
-    var r=btn.getBoundingClientRect();
+    /* o botao encolhe ate virar um circulo branco (mesma altura do botao) com um "check" do mesmo tamanho e traco da seta ">" */
+    var r=btn.getBoundingClientRect(),D=r.height;
+    var arr=btn.querySelector('.arr'),ap=arr&&arr.querySelector('path'),svg=btn.querySelector('.okic');
+    var sw=ap?parseFloat(getComputedStyle(ap).strokeWidth)||2.3:2.3,s=arr?arr.getBoundingClientRect().width:18;
+    var w=14.4/24*s,h=w*.72,x0=D/2-w/2,y0=D/2-h/2;                     // 14,4/24 = altura da seta ">" na sua caixa
+    svg.setAttribute('viewBox','0 0 '+D+' '+D);
+    svg.innerHTML='<circle cx="'+D/2+'" cy="'+D/2+'" r="'+D/2+'" fill="#fff"/><path class="ckp" d="M'+x0.toFixed(2)+' '+(y0+h*.56).toFixed(2)+'L'+(x0+w*.37).toFixed(2)+' '+(y0+h).toFixed(2)+'L'+(x0+w).toFixed(2)+' '+y0.toFixed(2)+'" fill="none" stroke="var(--cor)" stroke-width="'+sw+'" stroke-linejoin="miter" stroke-linecap="butt" pathLength="1"/>';
     btn.style.width=r.width+'px';btn.style.height=r.height+'px';void btn.offsetWidth;   // fixa o tamanho atual para poder animar ate o circulo
     btn.setAttribute('aria-label',form.getAttribute('data-sent-label'));
     btn.classList.add('ok');btn.style.width=r.height+'px';form.classList.add('sent');
     sentTimer=setTimeout(function(){btn.classList.add('ic')},reduce?0:480);
     status.innerHTML='';
-    var t=d.createElement('span'),p=d.createElement('span'),again=d.createElement('button');
-    t.className='okt';t.textContent=form.getAttribute('data-ok-t');
-    p.className='okp';p.textContent=form.getAttribute('data-ok-p');
+    var sr=d.createElement('span');sr.className='sr';sr.textContent=form.getAttribute('data-ok-t');status.appendChild(sr);   // so leitores de tela
+    var again=d.createElement('button');
     again.className='again';again.type='button';again.textContent=form.getAttribute('data-again');
-    status.appendChild(t);status.appendChild(p);status.appendChild(again);
+    btn.parentNode.appendChild(again);
     again.addEventListener('click',reset);
   }
   function reset(){
     clearTimeout(sentTimer);
-    form.reset();ta.style.height='';status.textContent='';
+    form.reset();ta.style.height='';status.textContent='';var ag=form.querySelector('.again');if(ag)ag.remove();
     btn.classList.remove('ok','ic');btn.style.width='';btn.style.height='';btn.removeAttribute('aria-label');
     btn.disabled=false;tx.textContent=form.getAttribute('data-send');form.classList.remove('sent');
     form.elements.name.focus();

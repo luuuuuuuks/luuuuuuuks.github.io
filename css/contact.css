@@ -60,11 +60,13 @@ body.contact{background:var(--cor);color:#fff;font-family:"Archivo","Helvetica N
 .send.ok .tx,.send.ok .arr{opacity:0}
 .send.ic{background:transparent;border-color:transparent;transition:none}
 .send.ic .okic{opacity:1}
+.act{display:flex;align-items:center;gap:1.6vw}
 .send .ckp{stroke-dasharray:1;stroke-dashoffset:1}
 .send.ic .ckp{animation:ckd .55s cubic-bezier(.65,0,.35,1) .05s forwards}
 @keyframes ckd{to{stroke-dashoffset:0}}
 .form.sent .fld,.form.sent .note,.form.sent .lg{opacity:.5;pointer-events:none;transition:opacity .5s}
-.again{background:none;border:0;border-bottom:1.5px solid #fff;color:#fff;font-family:inherit;font-weight:700;font-size:clamp(11px,1.074vw,22px);line-height:1.4;text-transform:uppercase;letter-spacing:.01em;cursor:pointer;padding:0 0 .2em;margin-top:1vw;display:block}
+
+.again{background:none;border:0;border-bottom:var(--T) solid #fff;color:#fff;font-family:inherit;font-weight:700;font-size:clamp(11px,1.074vw,22px);line-height:1.4;text-transform:uppercase;letter-spacing:.01em;cursor:pointer;padding:0 0 .15em;margin:0;display:block;animation:stIn .8s cubic-bezier(.16,.84,.24,1) .35s backwards}
 .again:hover{opacity:.6}
 .status .okt{display:block;font-weight:800;font-stretch:96%;text-transform:uppercase;font-size:clamp(20px,2.4vw,42px);line-height:1;letter-spacing:-.02em;margin-bottom:.7vw}
 .status .okp{display:block;font-size:clamp(14px,1.3vw,21px);font-weight:500;line-height:1.4}
@@ -102,7 +104,8 @@ body.contact{background:var(--cor);color:#fff;font-family:"Archivo","Helvetica N
   .note{font-size:clamp(11px,3vw,13px);margin:5vw 0 6vw}
   .send{gap:2.4vw;padding:3.2vw 6vw;font-size:clamp(12px,3.4vw,15px)}
   .status{font-size:clamp(12px,3.4vw,15px);margin-top:4vw}
-  .again{font-size:clamp(12px,3.4vw,15px);margin-top:4vw}
+  .again{font-size:clamp(12px,3.4vw,15px)}
+  .act{gap:4vw}
   .status .okt{font-size:clamp(24px,7vw,36px);margin-bottom:2vw}
   .status .okp{font-size:clamp(15px,4.2vw,19px)}
   .fx .rv{transform:translateY(5vw)}

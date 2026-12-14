@@ -103,3 +103,9 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
   .h1,.pt .h1{--y:127}
   .e:not(.logo):not(.h1),.pt .e:not(.logo):not(.h1){--dy:var(--up)}
 }
+
+/* travadinha por bloco (pontos de parada criados por js/about-fx.js) */
+html{scroll-snap-type:y mandatory}
+.snaps{position:absolute;left:0;top:0;width:1px;height:0;pointer-events:none}
+.snaps i{position:absolute;left:0;height:0;width:1px;scroll-snap-align:start;scroll-snap-stop:always}
+@media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
