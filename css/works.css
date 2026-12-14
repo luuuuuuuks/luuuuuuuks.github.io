@@ -41,7 +41,7 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 .w .t b{display:block;font-weight:800;font-size:clamp(26px,4.6vw,92px);letter-spacing:-.025em;line-height:.92;text-transform:uppercase}
 .w .t i{display:block;margin-top:1.1vw;font-style:normal;font-weight:700;font-size:clamp(11px,1.074vw,22px);letter-spacing:.01em;text-transform:uppercase;line-height:1;opacity:.85}
 .w .go{position:absolute;right:1.8vw;bottom:2.4vw;display:flex;align-items:center;gap:.7vw;padding:.85vw 1.3vw;border:1.5px solid #fff;border-radius:99px;font-weight:700;font-size:clamp(11px,1.074vw,22px);letter-spacing:.01em;text-transform:uppercase;line-height:1;white-space:nowrap;transition:background .25s,color .25s}
-.w .go svg{width:.95em;height:.95em;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:butt;stroke-linejoin:miter}
+.w .go svg{width:.95em;height:.95em;fill:none;stroke:currentColor;stroke-linecap:butt;stroke-linejoin:miter}
 .w:hover .go,.w:focus-visible .go{background:#fff;color:#000}
 .w:focus-visible{outline:2px solid #fff;outline-offset:4px}
 

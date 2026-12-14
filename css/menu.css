@@ -10,14 +10,18 @@
   .menu{top:5vw;right:6vw;gap:clamp(18px,6.5vw,30px);font-size:clamp(11px,3.2vw,15px)}
 }
 /* traco do icone = espessura da haste da fonte do menu (Archivo 700 = 0,15em; caixa do icone = 1em => 0,15 x 24 = 3,6) */
+/* ---- icones do site: TODOS usam o mesmo traco (--T, em px) e, na vertical, o mesmo tamanho (--V) ---- */
+:root{--T:clamp(2px,.16vw,3.4px);--V:clamp(18px,5.2vw,24px)}
+@media (max-aspect-ratio:1/1){:root{--T:clamp(2.4px,.7vw,3.2px)}}
+.fs svg path,.send .arr path,.w .go svg path{vector-effect:non-scaling-stroke;stroke-width:var(--T)}
 /* botao de tela cheia (so na Home): canto superior esquerdo, alinhado a esquerda com a marca e na linha do menu */
-.fs{position:absolute;top:2vw;left:10.7vw;z-index:10;display:block;width:clamp(11px,1.074vw,22px);height:clamp(11px,1.074vw,22px);padding:0;margin:0;border:0;background:none;color:#fff;cursor:pointer;line-height:0;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+.fs{--B:clamp(11px,1.074vw,22px);position:absolute;top:2vw;left:10.7vw;z-index:10;display:block;width:var(--B);height:var(--B);padding:0;margin:0;border:0;background:none;color:#fff;cursor:pointer;line-height:0;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
 .fs:hover{opacity:.55}
 .fs:focus-visible{outline:2px solid currentColor;outline-offset:6px}
-.fs svg{display:block;width:100%;height:100%;overflow:visible;transform:translateX(-11.7%);fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:butt;stroke-linejoin:miter}
+.fs svg{display:block;width:100%;height:100%;overflow:visible;transform:translateX(calc(var(--B) * -.1917 + var(--T) / 2));fill:none;stroke:currentColor;stroke-linecap:butt;stroke-linejoin:miter}
 .fs .i-out{display:none}.fs.on .i-in{display:none}.fs.on .i-out{display:block}
 @media (max-aspect-ratio:1/1){
-  .fs{top:calc(5vw + 24px);left:6vw;width:clamp(11px,3.2vw,15px);height:clamp(11px,3.2vw,15px)}
+  .fs{--B:calc((var(--V) - var(--T)) / .617);top:calc(5vw + 12px - var(--B) / 2);left:6vw}
 }
 
 /* ---------- versao vertical: o menu vira um icone (3 barras) que abre em cascata (js/menu.js) ---------- */
@@ -26,12 +30,12 @@
 @media (max-aspect-ratio:1/1){
   .mm .menu>a,.mm .menu>.lang{display:none}
   html.mm .menu{z-index:30;gap:0}
-  .burger{display:block;position:relative;z-index:2;width:12vw;height:12vw;margin:-4.4vw -3vw 0 0;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .burger{--w:clamp(24px,7.4vw,34px);--t:clamp(3px,1vw,4.4px);--p:calc(var(--t) * 2.1)}
-  .burger i{position:absolute;left:calc(50% - var(--w) / 2);top:calc(50% - var(--t) / 2);width:var(--w);height:var(--t);background:currentColor;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .25s}
+  .burger{--hit:12vw;display:block;position:relative;z-index:2;width:var(--hit);height:var(--hit);margin:calc(12px - 6vw) calc((var(--V) - var(--hit)) / 2) 0 0;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .burger i{--p:calc((var(--V) - var(--T)) / 2);position:absolute;left:calc(50% - var(--V) / 2);top:calc(50% - var(--T) / 2);width:var(--V);height:var(--T);background:currentColor;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .25s}
   .burger i:nth-child(1){transform:translateY(calc(var(--p) * -1))}
   .burger i:nth-child(3){transform:translateY(var(--p))}
   .burger:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+  .mopen .burger i{width:calc(var(--V) * 1.08);left:calc(50% - var(--V) * .54)}
   .mopen .burger i:nth-child(1){transform:rotate(45deg)}
   .mopen .burger i:nth-child(2){opacity:0}
   .mopen .burger i:nth-child(3){transform:rotate(-45deg)}
