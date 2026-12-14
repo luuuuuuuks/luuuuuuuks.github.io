@@ -122,7 +122,7 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 }
 
 /* ---------- rodape: identico ao da pagina Sobre (mesmo canvas de 1024 unidades, mesmos tamanhos e posicoes), nas cores desta pagina ---------- */
-.foot{--s:min(calc(100vw/1024),2px);--L:10.7vw;--R:9.2vw;--y0:100;position:relative;overflow:hidden;background:#000;color:#fff;height:calc(var(--s)*(var(--y0) + 263 + 57));scroll-snap-align:none}
+.foot{--s:min(calc(100vw/1024),2px);--L:10.7vw;--R:9.2vw;--y0:50;position:relative;overflow:hidden;background:#000;color:#fff;height:calc(var(--s)*(var(--y0) + 263 + 57));scroll-snap-align:none}
 .fe{position:absolute;margin:0;width:calc(var(--s)*var(--w,200));height:calc(var(--s)*var(--h,20))}
 .fe.fl{left:calc(var(--L) + var(--s)*var(--x,0))}
 .fe.fr{right:calc(var(--R) + var(--s)*var(--x,0))}
@@ -140,7 +140,7 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 .ftp{--w:200;--h:15;--fs:12;--lh:15;--ls:0;text-align:right;top:calc(var(--s)*(var(--y0) + 248))}
 .foot a{transition:opacity .2s}.foot a:hover{opacity:.55}
 @media (max-width:478px){
-  .foot{--s:calc(100vw/320);--L:6vw;--R:6vw;--y0:100;height:calc(var(--s)*(var(--y0) + 325 + 15 + 30))}
+  .foot{--s:calc(100vw/320);--L:6vw;--R:6vw;--y0:60;height:calc(var(--s)*(var(--y0) + 325 + 15 + 30))}
   .ft{white-space:normal;text-wrap:pretty}
   .foot .d{display:none}
   .fcta{--w:282;--h:100}

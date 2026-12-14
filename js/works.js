@@ -12,15 +12,33 @@
     b.classList.toggle('m-grid',m==='grid');b.classList.toggle('m-cards',m!=='grid');
     de.classList.toggle('m-grid',m==='grid');
     btns.forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-m')===m))});
+    fitFoot();
     if(!keep)window.scrollTo(0,0);
     try{history.replaceState(history.state,'',m==='grid'?'#grid':location.pathname+location.search)}catch(e){}
     update();
   }
 
+  /* o box do Behance fica inteiro na tela quando se chega ao rodape: em janelas baixas o espaco entre o box e o texto do rodape encolhe */
+  function fitFoot(){
+    var f=d.querySelector('.foot'),el=d.querySelector('.list>li.end'),w=el&&el.firstElementChild,c=d.querySelector('.list>li:not(.end) .w');
+    if(!f||!w||!c)return;
+    f.style.removeProperty('--y0');
+    if(!b.classList.contains('m-cards')||reduce)return;
+    var cap=parseFloat(getComputedStyle(f).getPropertyValue('--y0'))||50;
+    f.style.setProperty('--y0',0);
+    var F0=f.offsetHeight,lastRule=getComputedStyle(f).height;                 // altura do rodape sem o respiro de cima
+    var s=F0/(innerWidth<=478?370:320);                                         // 1 unidade da grade do rodape, em px
+    var top0=parseFloat(getComputedStyle(c).top)||0,wh=w.offsetHeight;
+    var below=el.offsetHeight-(parseFloat(getComputedStyle(w).top)||0)-wh;      // folga abaixo do box dentro do seu bloco
+    var room=innerHeight-top0-wh-below;                                         // altura que sobra para o rodape
+    var y0=Math.max(10,Math.min(cap,(room-F0)/s));
+    f.style.setProperty('--y0',y0.toFixed(2));
+  }
   /* "travadinha" a cada card: pontos de parada proprios (os cartoes sao sticky, entao nao servem de ancora) */
   var snaps=null,ys=[0];
   function placeSnaps(){
     if(!alive)return;
+    fitFoot();
     var on=b.classList.contains('m-cards')&&!reduce;
     if(!on){if(snaps){snaps.remove();snaps=null}return}
     if(!snaps){snaps=d.createElement('div');snaps.className='snaps';snaps.setAttribute('aria-hidden','true');b.appendChild(snaps)}
