@@ -94,7 +94,7 @@
       }else{
         w.style.transform='scale('+(1-out*.07).toFixed(4)+')';
         w.style.setProperty('--d',(out*.55).toFixed(3));
-        w.style.opacity=out>.5?String(+(1-clamp((out-.5)/.3)).toFixed(3)):'';
+        w.style.opacity=out>.985?'0':'';   // so some quando o proximo cartao ja o cobre por inteiro
       }
       w.style.setProperty('--z',(1+.14*(1-inn)).toFixed(4));
       w.style.setProperty('--sx',((1-inn)-out*.7).toFixed(3));   // vertical: a capa desliza de lado e assenta com a marca no centro

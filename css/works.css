@@ -26,7 +26,7 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 .w{display:block;color:#fff}
 
 /* ---------- modo cartoes ---------- */
-.m-cards .list>li{position:sticky;top:0;height:100svh;background:#000;overflow:hidden}
+.m-cards .list>li{position:sticky;top:0;height:100svh;overflow:hidden}
 .m-cards .list>li:first-child{background:transparent}
 .m-cards .w{position:absolute;left:10.7vw;right:9.2vw;top:5.2vw;bottom:1.6vw;border-radius:clamp(8px,1.1vw,22px);overflow:hidden;background:#111;transform-origin:50% 100%;will-change:transform;cursor:pointer}
 .w .cv{position:absolute;inset:0;overflow:hidden;container-type:size}
@@ -47,6 +47,7 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 
 /* ultimo cartao: barra branca baixa (25% da altura dos cartoes), marca do Behance a esquerda e botao a direita */
 .m-cards .list>li.end{height:calc((100svh - 6.8vw) / 4 + 3.2vw)}
+.m-cards .list>li.end{background:#000}
 .m-cards .list>li.end .w{top:1.6vw}
 .w.more{background:#fff;color:#000;display:flex;align-items:center;justify-content:space-between;padding:0 1.8vw}
 .w.more .lg{display:block;flex:none;width:clamp(44px,5.4vw,110px);height:auto;fill:#000}

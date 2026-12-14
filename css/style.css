@@ -27,7 +27,7 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 .photo::before{content:"";position:absolute;left:0;right:0;top:-11%;bottom:-11%;background:inherit;transform:translate3d(0,var(--py,0%),0) scale(var(--sc,1));will-change:transform}
 .photo.pz::before{top:0;bottom:0}
 .belief{--y:1040;--w:680;--h:200;--fs:32;--lh:40;--ls:-.4}
-.rule{--y:1340;--h:1;left:0;width:100%;background:#000}
+.rule{--y:1340;--h:1;left:0;width:100%;background:#dcdcdc}
 .cta{--y:1400;--w:460;--h:60}
 .gray{--y:1400;--w:100;--h:100;opacity:.13}
 .gray img{width:100%;height:100%}
