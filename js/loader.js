@@ -36,6 +36,7 @@
     for(var i=0;i<line.length;i++)line[i].style.strokeDashoffset=(1-p).toFixed(4);
   }
   var real=0,p=0,t0=performance.now(),over=false;
+  function fin(){real=1;if(!window.__ldImg){window.__ldImg=1;window.dispatchEvent(new Event('ld:img'))}}   /* imagem baixada: o carrossel ja pode montar o 1o slide */
   /* versao C: bolinhas de meio-tom. Primeiro um disco de pontos (grandes no centro, pequenos nas bordas) cresce com o carregamento;
      ao completar, cada ponto assume o tamanho que a marca pede naquele ponto e o desenho nitido da marca entra por cima. */
   var G=20,cov=[],cvs,ctx,PX=0,mt0=0,res=false,MORPH=SIM?1100:800;
@@ -64,16 +65,16 @@
   if(V==='c')setupC();
   /* progresso real: baixa a 1a imagem acompanhando os bytes (fica no cache e o slideshow a usa em seguida) */
   function track(){
-    if(SIM||!SRC||!window.fetch){real=1;return}
+    if(SIM||!SRC||!window.fetch){fin();return}
     fetch(SRC).then(function(r){
       var len=+r.headers.get('content-length')||0;
-      if(!r.body||!len){return r.blob().then(function(){real=1})}
-      var rd=r.body.getReader(),got=0;
-      (function pump(){rd.read().then(function(x){if(x.done){real=1;return}got+=x.value.length;real=Math.min(.98,got/len);pump()})})();
-    }).catch(function(){real=1});
+      if(!r.body||!len){return r.blob().then(function(b){try{window.__ldBlob=URL.createObjectURL(b)}catch(e){}fin()})}
+      var rd=r.body.getReader(),got=0,parts=[],ct=r.headers.get('content-type')||'image/png';
+      (function pump(){rd.read().then(function(x){if(x.done){try{window.__ldBlob=URL.createObjectURL(new Blob(parts,{type:ct}))}catch(e){}fin();return}parts.push(x.value);got+=x.value.length;real=Math.min(.98,got/len);pump()})})();
+    }).catch(function(){fin()});
   }
-  if(SIM)real=1;else track();
-  setTimeout(function(){real=1},9000);
+  if(SIM)fin();else track();
+  setTimeout(function(){fin()},9000);
   function leave(){
     if(over)return;over=true;
     o.classList.add('full');

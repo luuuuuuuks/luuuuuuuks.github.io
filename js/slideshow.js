@@ -26,10 +26,20 @@
     if(!reduce)s.style.animation=MOVES[i%MOVES.length]+' '+MOVE+'s linear forwards';
     s.classList.add('on');
   }
-  load(slides[0],function(ok){if(ok)activate(0)});load(slides[1]);
-  var timer=setInterval(function(){
+  var held=document.documentElement.classList.contains('ld'),started=false,shown=false,timer=0;   // loading da Home na tela: so comeca depois dele
+  function start(){
+    if(started)return;started=true;
+    if(window.__ldBlob)slides[0]._src=window.__ldBlob;   // imagem ja baixada pelo loading: nao baixa de novo
+    load(slides[0],function(ok){if(ok)activate(0);shown=true});load(slides[1]);
+  }
+  function run(){
+    start();if(timer)return;
+    timer=setInterval(tick,INTERVAL);
+  }
+  function tick(){
     if(!wrap.isConnected){clearInterval(timer);return}   // pagina trocada sem recarregar (tela cheia): para este slideshow
     if(document.hidden)return;
+    if(!shown)return;                                    // o 1o slide ainda nao apareceu: nao pula para o 2o
     var nxt=(cur+1)%N;
     load(slides[nxt],function(ok){
       if(!ok){cur=nxt;return}                 // arquivo ausente: pula
@@ -37,5 +47,9 @@
       setTimeout(function(){unload(prev)},2200);   // depois do fade (1.4s), libera a foto anterior
       load(slides[(cur+1)%N]);
     });
-  },INTERVAL);
+  }
+  if(held){
+    if(window.__ldImg)start();else window.addEventListener('ld:img',start,{once:true});   // monta o 1o slide assim que a imagem baixou, por tras do loading
+    window.addEventListener('ld:out',run,{once:true});                                      // e o relogio so corre depois que a cortina sobe
+  }else run();
 })();
