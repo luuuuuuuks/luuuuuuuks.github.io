@@ -17,7 +17,7 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 .intro{--s:min(calc(100vw/1024),2px);position:relative;height:calc(var(--s)*150)}
 .logo{position:absolute;left:10.7vw;top:calc(var(--s)*-24);width:calc(var(--s)*104);height:calc(var(--s)*104)}
 .logo img{width:100%;height:100%;display:block;filter:invert(1)}
-.ttl{position:absolute;left:10.7vw;clip-path:inset(-25% -6% -25% 0);top:calc(var(--s)*116 + 5.2vw);will-change:transform,opacity;font-weight:800;font-stretch:96%;font-size:calc(var(--s)*43.2);line-height:calc(var(--s)*40.5);letter-spacing:calc(var(--s)*-.99);text-transform:uppercase;white-space:nowrap}
+.ttl{position:absolute;left:10.7vw;clip-path:inset(-25% -6% -25% 0);top:calc(var(--s)*116 + 5.2vw);will-change:transform,opacity;font-weight:800;font-stretch:96%;font-size:calc(var(--s)*77.76);line-height:calc(var(--s)*72.9);letter-spacing:calc(var(--s)*-1.78);text-transform:uppercase;white-space:nowrap}
 
 
 
@@ -43,7 +43,7 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 .w .t b{display:block;font-weight:800;font-size:clamp(26px,4.6vw,92px);letter-spacing:-.025em;line-height:.92;text-transform:uppercase}
 .w .t i{display:block;margin-top:1.1vw;font-style:normal;font-weight:700;font-size:clamp(11px,1.074vw,22px);letter-spacing:.01em;text-transform:uppercase;line-height:1;opacity:.85}
 .w .go{position:absolute;right:1.8vw;bottom:2.4vw;display:flex;align-items:center;gap:.7vw;padding:.85vw 1.3vw;border:1.5px solid #fff;border-radius:99px;font-weight:700;font-size:clamp(11px,1.074vw,22px);letter-spacing:.01em;text-transform:uppercase;line-height:1;white-space:nowrap;transition:background .25s,color .25s}
-.w .go svg{width:.95em;height:.95em;fill:none;stroke:currentColor;stroke-linecap:butt;stroke-linejoin:miter}
+.w .go svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-linecap:butt;stroke-linejoin:miter}
 .w:hover .go,.w:focus-visible .go{background:#fff;color:#000}
 .w:focus-visible{outline:2px solid #fff;outline-offset:4px}
 
@@ -99,7 +99,7 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
   .bar{height:12vw}
   .intro{--s:calc(100vw/320);height:calc(var(--s)*100)}
   .logo{left:6vw;top:calc(var(--s)*-24);width:calc(var(--s)*103);height:calc(var(--s)*103)}
-  .ttl{left:6vw;top:calc(var(--s)*119);font-size:calc(var(--s)*24.3);line-height:calc(var(--s)*24);letter-spacing:calc(var(--s)*-.52)}
+  .ttl{left:6vw;top:calc(var(--s)*119);font-size:calc(var(--s)*43.74);line-height:calc(var(--s)*43.2);letter-spacing:calc(var(--s)*-.94)}
   .m-cards .w{left:6vw;right:6vw;top:12vw;bottom:4vw;border-radius:10px}
   .w .n{top:4vw;left:4.5vw;font-size:clamp(10px,2.8vw,13px)}.w .c{top:4vw;right:4.5vw;font-size:clamp(10px,2.8vw,13px)}
   .w .t{left:4.5vw;right:4.5vw;bottom:17vw}
