@@ -42,7 +42,7 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
    Tudo o que vem depois (.after) desce para abrir espaco: --bx e --bp = altura extra da secao. */
 .pg{--bp:330}
 .after{--bx:330}
-.brands-h{--y:1338;--w:260;--h:75;--fs:28;--lh:25;--ls:-.6;font-weight:800;font-stretch:96%;text-align:right;text-transform:uppercase}
+.brands-h{--y:1338;--w:260;--h:52;--fs:28;--lh:25;--ls:-.6;font-weight:800;font-stretch:96%;text-align:right;text-transform:uppercase}
 .brands{--y:1330;--w:558;--h:232;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:calc(var(--s)*58);align-items:center;justify-items:center}
 .brands img{width:calc(var(--s)*var(--w)*var(--k,1));height:auto}
 
