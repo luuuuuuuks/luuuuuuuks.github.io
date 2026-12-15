@@ -120,6 +120,7 @@
     btn.disabled=true;tx.textContent=form.getAttribute('data-sending');
     if(simulate){setTimeout(done,900);return}
     var fd=new FormData(form);fd.delete('_honey');
+    var tp=String(fd.get('topic')||'').trim();fd.delete('topic');if(tp)fd.set('subject',fd.get('subject')+' — '+tp);   // o assunto digitado vai junto no titulo do e-mail recebido
     var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(over)return;over=true;if(ctl)ctl.abort();fail()},15000),over=false;   // sem resposta em 15 s: avisa em vez de ficar em "Enviando…"
     fetch(form.getAttribute('data-endpoint'),{method:'POST',body:fd,headers:{'Accept':'application/json'},signal:ctl?ctl.signal:undefined})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
