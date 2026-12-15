@@ -21,6 +21,26 @@
   /* entrada */
   if(!reduce){
     de.classList.add('fx');de.classList.remove('go');
+    /* divide os textos em palavras (mantem <br> e links) para entrarem subindo de uma mascara, como na pagina Sobre */
+    var widx;
+    var split=function(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var f=d.createDocumentFragment();
+          n.nodeValue.split(/(\s+)/).forEach(function(p){
+            if(!p)return;
+            if(/^\s+$/.test(p)){f.appendChild(d.createTextNode(' '));return}
+            var w=d.createElement('span'),i=d.createElement('span');
+            w.className='wd';i.textContent=p;i.style.setProperty('--i',widx++);w.appendChild(i);f.appendChild(w);
+          });
+          n.parentNode.replaceChild(f,n);
+        }else if(n.nodeType===1&&n.tagName!=='BR'&&n.tagName!=='SVG'&&n.tagName!=='svg'){split(n)}
+      });
+    };
+    Array.prototype.forEach.call(d.querySelectorAll('.info .rv,.fld>span,.note'),function(el){
+      if(el.querySelector('.wd'))return;
+      widx=0;split(el);
+    });
     Array.prototype.forEach.call(d.querySelectorAll('.rv'),function(el,i){el.style.setProperty('--d',(i*.07).toFixed(2))});
     var started=false;
     var go=function(){if(started)return;started=true;fit();requestAnimationFrame(function(){requestAnimationFrame(function(){de.classList.add('go')})})};

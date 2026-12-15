@@ -78,13 +78,20 @@ body.contact{background:var(--cor);color:#fff;font-family:"Archivo","Helvetica N
 .fx.go .ch>i{transform:none}
 .fx .logo{opacity:0;transition:opacity 1.1s ease .1s}
 .fx.go .logo{opacity:1}
-.fx .rv{opacity:0;transform:translateY(1.4vw);transition:opacity .9s ease calc(var(--d,0) * 1s + .55s),transform 1.1s cubic-bezier(.16,.84,.24,1) calc(var(--d,0) * 1s + .55s)}
-.fx.go .rv{opacity:1;transform:none}
+/* textos entram palavra por palavra, subindo de uma mascara (igual a pagina Sobre); so o botao entra com fade */
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.18em 0 .1em;margin:-.18em 0 -.1em}
+.wd>span{display:inline-block}
+.fx .wd>span{transform:translateY(120%);transition:transform 1.05s cubic-bezier(.16,.84,.24,1) calc(min(var(--i),16) * .05s + var(--d,0) * 1s + .55s)}
+.fx.go .wd>span{transform:none}
+.fx .fld.rv{opacity:0;transition:opacity .45s ease calc(var(--d,0) * 1s + .55s)}
+.fx.go .fld.rv{opacity:1}
+.fx .act.rv{opacity:0;transform:translateY(1.4vw);transition:opacity .9s ease calc(var(--d,0) * 1s + .55s),transform 1.1s cubic-bezier(.16,.84,.24,1) calc(var(--d,0) * 1s + .55s)}
+.fx.go .act.rv{opacity:1;transform:none}
 .fx .fld::after{transform:scaleX(0);transition:transform 1.2s cubic-bezier(.16,.84,.24,1) calc(var(--d,0) * 1s + .7s),height .2s ease}
 .fx.go .fld::after{transform:none}
 /* se o JS demorar, nada fica escondido para sempre */
 @keyframes fxSafe{to{opacity:1;transform:none}}
-.fx:not(.go) .rv,.fx:not(.go) .logo{animation:fxSafe .01s 3s forwards}
+.fx:not(.go) .act.rv,.fx:not(.go) .fld.rv,.fx:not(.go) .logo,.fx:not(.go) .wd>span{animation:fxSafe .01s 3s forwards}
 
 /* celular / vertical */
 @media (max-width:760px),(max-aspect-ratio:1/1){
@@ -108,6 +115,6 @@ body.contact{background:var(--cor);color:#fff;font-family:"Archivo","Helvetica N
   .act{gap:4vw}
   .status .okt{font-size:clamp(24px,7vw,36px);margin-bottom:2vw}
   .status .okp{font-size:clamp(15px,4.2vw,19px)}
-  .fx .rv{transform:translateY(5vw)}
+  .fx .act.rv{transform:translateY(5vw)}
 }
 @media (prefers-reduced-motion:reduce){.send.ok,.status{transition:none;animation:none}.send .ckp{stroke-dashoffset:0;animation:none!important}}
