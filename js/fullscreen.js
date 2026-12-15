@@ -53,7 +53,7 @@
       var a=e.target.closest&&e.target.closest('a[href]');
       if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
       var u=new URL(a.href,location.href);
-      if(u.origin!==location.origin||!/(\.html|\/)$/.test(u.pathname))return;
+      if(u.origin!==location.origin||!/(\.html|\/|\/[^\/.]+)$/.test(u.pathname))return;
       e.preventDefault();softLoad(u,true);
     });
     window.addEventListener('popstate',function(){if(pushed)softLoad(new URL(location.href),false)});
