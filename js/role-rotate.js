@@ -13,14 +13,14 @@
     ?['Art Direction','Creative Concept','Branding','Campaigns','Visual Identity','Generative Imagery']
     :['Direção de Arte','Conceito Criativo','Branding','Campanhas','Identidade Visual','Imagens Generativas'];
   var HOLD_FIRST=3200,HOLD=2300,ROLL=950,START_AFTER_GO=2800,FADE_IN_NEIGHBORS=350;
-  var rr,ws=[],i=0,n=words.length;
+  var rr,ws=[],i=0,n=words.length,hasPrev=false;   // hasPrev: so mostra a palavra de cima depois do primeiro giro
 
   function layout(showNeighbors){
     ws.forEach(function(w,k){
       var rel=(k-i+n)%n,c;
       if(rel===0)c='on';
       else if(showNeighbors&&rel===1)c='n';
-      else if(showNeighbors&&rel===n-1)c='p';
+      else if(showNeighbors&&hasPrev&&rel===n-1)c='p';
       else if(rel>n/2)c='ra';        // ja passou: sai por cima
       else c='rb';                   // ainda vai chegar: espera por baixo
       w.className='rw '+c;
@@ -41,7 +41,7 @@
   function step(){
     window.__roleT=setTimeout(step,HOLD+ROLL);
     if(d.hidden||!role.offsetWidth)return;           // aba em segundo plano ou cargo escondido (celular em pe): pula
-    i=(i+1)%n;layout(true);
+    i=(i+1)%n;hasPrev=true;layout(true);
   }
   function start(){
     if(!d.body.contains(role))return;
