@@ -144,7 +144,7 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
   .foot{--s:calc(100vw/320);--L:6vw;--R:6vw;--y0:60;height:calc(var(--s)*(var(--y0) + 165 + 15 + 30))}
   .ft{white-space:normal;text-wrap:pretty}
   .foot .d{display:none}
-  .fgr{top:calc(var(--s)*var(--y0))}
+  .fgr{--w:85;--h:85;top:calc(var(--s)*var(--y0))}
   .fc1{--w:282;top:calc(var(--s)*var(--y0))}
   .fc2{--x:0;top:calc(var(--s)*(var(--y0) + 60))}
   .fc3{--x:88;top:calc(var(--s)*(var(--y0) + 80))}
