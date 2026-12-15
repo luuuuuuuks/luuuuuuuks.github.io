@@ -70,7 +70,7 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
   .photo{--y:460;--h:300;left:0;right:auto;width:100vw}
   .belief{--y:800;--w:282;--h:120;--fs:16;--lh:20;--ls:-.2}
   .rule{--y:982}
-  .gray{--y:1020;--w:85;--h:85}
+  .gray{--y:1023.2;--w:85;--h:85}
   .c1{--y:1020;--w:282;--h:40}
   .c2{--x:0;--y:1080;--w:202;--h:40}
   .c3{--x:88;--y:1100;--w:114;--h:20}
@@ -103,6 +103,6 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
   .h1,.pt .h1{--y:100.8}
   .e:not(.logo):not(.h1),.pt .e:not(.logo):not(.h1){--dy:calc(var(--up) + var(--ex,0))}
   /* o texto de apresentacao ocupa 5 linhas no celular: o restante desce 20 */
-  .photo,.belief,.brands-h,.brands,.rule,.gray{--ex:20}
+  .photo,.belief,.brands-h,.brands,.rule{--ex:20}
   .lede{--h:100}
 }
