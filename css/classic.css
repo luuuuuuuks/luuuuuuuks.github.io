@@ -20,12 +20,15 @@ a{color:inherit;text-decoration:none}
 /* cargo */
 .role{position:fixed;right:9.2vw;bottom:11svh;z-index:5;font-weight:700;font-size:clamp(21px,2.79vw,57px);letter-spacing:-.005em;text-transform:uppercase;white-space:nowrap;line-height:1}
 
-/* catraca de palavras do cargo (js/role-rotate.js) */
-.rr{display:inline-grid;vertical-align:top;overflow:hidden;padding:.2em 0 .14em;margin:-.2em 0 -.14em}
-.rw{grid-area:1/1;justify-self:end;white-space:nowrap;transform:translateY(125%)}
-.rw.on{transform:none}
-.rw.out{transform:translateY(-125%)}
-.rr.run .rw{transition:transform .95s cubic-bezier(.76,0,.24,1)}
+/* catraca de palavras do cargo (js/role-rotate.js): atual em destaque, anterior (em cima) e proxima (embaixo) bem transparentes */
+.rr{display:inline-grid;vertical-align:top;--st:1.3em}
+.rw{grid-area:1/1;justify-self:end;white-space:nowrap;opacity:0;transform:translateY(calc(var(--st) * 2))}
+.rw.on{opacity:1;transform:none}
+.rw.n{opacity:.22;transform:translateY(var(--st))}
+.rw.p{opacity:.22;transform:translateY(calc(var(--st) * -1))}
+.rw.ra{opacity:0;transform:translateY(calc(var(--st) * -2))}
+.rw.rb{opacity:0;transform:translateY(calc(var(--st) * 2))}
+.rr.run .rw{transition:transform .95s cubic-bezier(.76,0,.24,1),opacity .95s ease}
 
 .fade{opacity:0;animation:in 1s .3s forwards}
 @keyframes in{to{opacity:1}}
