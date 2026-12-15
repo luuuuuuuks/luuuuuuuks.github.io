@@ -22,6 +22,7 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 .logo img{width:100%;height:100%}
 .h1{--x:-7;--y:146.5;--w:904;--h:89;--fs:96;--lh:89;--ls:-2.2;font-weight:800;font-stretch:96%}
 .lede{--y:340;--w:700;--h:120;--fs:32;--lh:40;--ls:-.4}
+@media (min-width:479px){.lede-en{--w:820}}
 .photo{--y:519;--w:670;--h:461;background:#d3e0da center/cover no-repeat;overflow:hidden}
 /* camada da foto um pouco maior que a moldura, para poder se mover (ver js/parallax.js: modo zoom ou slide) */
 .photo::before{content:"";position:absolute;left:0;right:0;top:-11%;bottom:-11%;background:inherit;transform:translate3d(0,var(--py,0%),0) scale(var(--sc,1));will-change:transform}
@@ -98,8 +99,11 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 
 /* celular: a marca fica cortada no topo como na versao horizontal; o conteudo sobe para ocupar o espaco */
 @media (max-width:478px){
-  .pg{--up:-70;height:calc(var(--s)*(1310 + var(--dyp) + var(--bp,0)))}
+  .pg{--up:-96.2;height:calc(var(--s)*(1303.8 + var(--dyp) + var(--bp,0)))}
   .logo{--y:-24}
-  .h1,.pt .h1{--y:127}
-  .e:not(.logo):not(.h1),.pt .e:not(.logo):not(.h1){--dy:var(--up)}
+  .h1,.pt .h1{--y:100.8}
+  .e:not(.logo):not(.h1),.pt .e:not(.logo):not(.h1){--dy:calc(var(--up) + var(--ex,0))}
+  /* o texto de apresentacao ocupa 5 linhas no celular: o restante desce 20 */
+  .photo,.belief,.brands-h,.brands,.rule,.cta,.gray{--ex:20}
+  .lede{--h:100}
 }

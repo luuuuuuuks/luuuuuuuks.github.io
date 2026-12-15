@@ -14,7 +14,7 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 .bar.on{opacity:1}
 
 /* cabecalho igual ao da pagina Sobre: marca cortada no topo e titulo grande (tela de 1024 un. que acompanha a largura, ate 2x) */
-.intro{--s:min(calc(100vw/1024),2px);position:relative;height:calc(var(--s)*160)}
+.intro{--s:min(calc(100vw/1024),2px);position:relative;height:calc(var(--s)*144)}
 .logo{position:absolute;left:10.7vw;top:calc(var(--s)*-24);width:calc(var(--s)*104);height:calc(var(--s)*104)}
 .logo img{width:100%;height:100%;display:block;filter:invert(1)}
 .ttl{position:absolute;left:10.7vw;clip-path:inset(-25% -6% -25% 0);top:calc(var(--s)*97.4 + 5.2vw);will-change:transform,opacity;font-weight:800;font-stretch:96%;font-size:calc(var(--s)*77.76);line-height:calc(var(--s)*72.9);letter-spacing:calc(var(--s)*-1.78);text-transform:uppercase;white-space:nowrap}
@@ -97,9 +97,9 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 /* ---------- vertical / celular ---------- */
 @media (max-aspect-ratio:1/1){
   .bar{height:12vw}
-  .intro{--s:calc(100vw/320);height:calc(var(--s)*100)}
+  .intro{--s:calc(100vw/320);height:calc(var(--s)*91)}
   .logo{left:6vw;top:calc(var(--s)*-24);width:calc(var(--s)*103);height:calc(var(--s)*103)}
-  .ttl{left:6vw;top:calc(var(--s)*119);font-size:calc(var(--s)*43.74);line-height:calc(var(--s)*43.2);letter-spacing:calc(var(--s)*-.94)}
+  .ttl{left:6vw;top:calc(var(--s)*102.2);font-size:calc(var(--s)*43.74);line-height:calc(var(--s)*43.2);letter-spacing:calc(var(--s)*-.94)}
   .m-cards .w{left:6vw;right:6vw;top:12vw;bottom:4vw;border-radius:10px}
   .w .n{top:4vw;left:4.5vw;font-size:clamp(10px,2.8vw,13px)}.w .c{top:4vw;right:4.5vw;font-size:clamp(10px,2.8vw,13px)}
   .w .t{left:4.5vw;right:4.5vw;bottom:17vw}
