@@ -20,7 +20,7 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 
 .logo{--y:-24;--w:104;--h:104}
 .logo img{width:100%;height:100%}
-.h1{--x:-7;--y:211;--w:904;--h:89;--fs:96;--lh:89;--ls:-2.2;font-weight:800;font-stretch:96%}
+.h1{--x:-7;--y:146.5;--w:904;--h:89;--fs:96;--lh:89;--ls:-2.2;font-weight:800;font-stretch:96%}
 .lede{--y:340;--w:700;--h:120;--fs:32;--lh:40;--ls:-.4}
 .photo{--y:519;--w:670;--h:461;background:#d3e0da center/cover no-repeat;overflow:hidden}
 /* camada da foto um pouco maior que a moldura, para poder se mover (ver js/parallax.js: modo zoom ou slide) */
@@ -48,8 +48,8 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 
 /* PT: titulo em duas linhas (OLÁ, SOU / O LUCAS.) no mesmo tamanho do original; o restante desce 94 */
 .pt .h1{--h:188;--lh:94}
-.pt .pg{--dyp:94}
-.pt .e:not(.logo):not(.h1){--dy:94}
+.pt .pg{--dyp:29.5}
+.pt .e:not(.logo):not(.h1){--dy:29.5}
 
 /* celular (ate 478px): canvas de 320, margens de 6vw como na Home; texto quebra naturalmente */
 @media (max-width:478px){
