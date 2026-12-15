@@ -41,7 +41,7 @@ body.contact{background:var(--cor);color:#fff;font-family:"Archivo","Helvetica N
 .fld select:invalid,.fld select option[value=""]{color:rgba(255,255,255,.72)}
 .msg{font-size:clamp(11px,.95vw,15px);font-weight:700;margin:.1vw 0 .9vw}
 .msg[hidden]{display:none}
-.note{font-size:clamp(11px,.9vw,14px);line-height:1.45;opacity:.8;margin:1.6vw 0 1.7vw;max-width:36em}
+.note{font-size:clamp(11px,.9vw,14px);line-height:1.45;opacity:.8;margin:1.6vw 0 1.7vw}
 .hp{position:absolute!important;left:-9999px;top:auto;width:1px;height:1px;opacity:0;pointer-events:none}
 
 .send{display:inline-flex;align-items:center;gap:.8vw;padding:.95vw 1.8vw;border:1.5px solid #fff;border-radius:99px;background:#fff;color:var(--cor);font-family:inherit;font-weight:700;font-size:clamp(11px,1.074vw,22px);letter-spacing:.01em;text-transform:uppercase;line-height:1;cursor:pointer;transition:background .25s,color .25s,opacity .25s;-webkit-appearance:none;appearance:none}
