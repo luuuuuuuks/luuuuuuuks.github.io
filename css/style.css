@@ -8,7 +8,7 @@ a{color:inherit;text-decoration:none}
 img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
 .photo{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 
-.pg{--s:min(calc(100vw/1024),2px);--dyp:0;--L:10.7vw;--R:9.2vw;position:relative;width:100%;height:calc(var(--s)*(1720 + var(--dyp) + var(--bp,0)));overflow:hidden}
+.pg{--s:min(calc(100vw/1024),2px);--dyp:0;--L:10.7vw;--R:9.2vw;position:relative;width:100%;height:calc(var(--s)*(1637 + var(--dyp) + var(--bp,0)));overflow:hidden}
 .e{position:absolute;top:calc(var(--s)*(var(--y) + var(--dy,0) + var(--bx,0)));width:calc(var(--s)*var(--w));height:calc(var(--s)*var(--h))}
 .e.l{left:calc(var(--L) + var(--s)*var(--x,0))}
 .e.r{right:calc(var(--R) + var(--s)*var(--x,0))}
@@ -22,22 +22,20 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 .logo img{width:100%;height:100%}
 .h1{--x:-7;--y:146.5;--w:904;--h:89;--fs:96;--lh:89;--ls:-2.2;font-weight:800;font-stretch:96%}
 .lede{--y:340;--w:700;--h:120;--fs:32;--lh:40;--ls:-.4}
-@media (min-width:479px){.lede-en{--w:820}}
 .photo{--y:519;--w:670;--h:461;background:#d3e0da center/cover no-repeat;overflow:hidden}
 /* camada da foto um pouco maior que a moldura, para poder se mover (ver js/parallax.js: modo zoom ou slide) */
 .photo::before{content:"";position:absolute;left:0;right:0;top:-11%;bottom:-11%;background:inherit;transform:translate3d(0,var(--py,0%),0) scale(var(--sc,1));will-change:transform}
 .photo.pz::before{top:0;bottom:0}
 .belief{--y:1040;--w:680;--h:200;--fs:32;--lh:40;--ls:-.4}
 .rule{--y:1340;--h:1;left:0;width:100%;background:#dcdcdc}
-.cta{--y:1400;--w:460;--h:60}
 .gray{--y:1400;--w:100;--h:100;opacity:.13}
 .gray img{width:100%;height:100%}
-.c1{--y:1483;--w:202;--h:40}
-.c2{--x:234;--y:1483;--w:202;--h:40}
-.c3{--x:322;--y:1503;--w:114;--h:20}
+.c1{--y:1400;--w:202;--h:40}
+.c2{--x:234;--y:1400;--w:202;--h:40}
+.c3{--x:322;--y:1420;--w:114;--h:20}
 .c1 a,.c2 a,.c3 a{font-weight:600}
-.copy{--y:1648;--w:300;--h:15;--fs:12;--lh:15;--ls:0}
-.top{--y:1648;--w:200;--h:15;--fs:12;--lh:15;--ls:0;text-align:right}
+.copy{--y:1565;--w:300;--h:15;--fs:12;--lh:15;--ls:0}
+.top{--y:1565;--w:200;--h:15;--fs:12;--lh:15;--ls:0;text-align:right}
 .top a{cursor:pointer}
 /* Marcas que trabalhei: grade de logos pretos (6 colunas) e titulo a direita.
    Tudo o que vem depois (.after) desce para abrir espaco: --bx e --bp = altura extra da secao. */
@@ -51,10 +49,12 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 .pt .h1{--h:188;--lh:94}
 .pt .pg{--dyp:29.5}
 .pt .e:not(.logo):not(.h1){--dy:29.5}
+/* texto de apresentacao em 4 linhas (PT e EN): o restante desce mais 40 */
+@media (min-width:479px){.l4 .lede{--h:160}.l4 .pg{--dyp:69.5}.l4 .e:not(.logo):not(.h1):not(.lede){--dy:69.5}}
 
 /* celular (ate 478px): canvas de 320, margens de 6vw como na Home; texto quebra naturalmente */
 @media (max-width:478px){
-  .pg{--s:calc(100vw/320);--L:6vw;--R:6vw;--bp:422;height:calc(var(--s)*(1380 + var(--dyp) + var(--bp,0)))}
+  .pg{--s:calc(100vw/320);--L:6vw;--R:6vw;--bp:422;height:calc(var(--s)*(1220 + var(--dyp) + var(--bp,0)))}
   .after{--bx:422}
   .brands-h{--y:965;--w:282;--h:30;--fs:19;--lh:24;--ls:-.4;text-align:left;left:var(--L);right:auto}
   .en .brands-h{--fs:17}
@@ -70,13 +70,12 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
   .photo{--y:460;--h:300;left:0;right:auto;width:100vw}
   .belief{--y:800;--w:282;--h:120;--fs:16;--lh:20;--ls:-.2}
   .rule{--y:982}
-  .cta{--y:1020;--w:282;--h:100}
-  .gray{--y:1180;--w:100;--h:100}
-  .c1{--y:1180;--w:282;--h:40}
-  .c2{--x:0;--y:1240;--w:202;--h:40}
-  .c3{--x:88;--y:1260;--w:114;--h:20}
-  .top{--y:1325;--w:282;--h:15;text-align:left;left:var(--L);right:auto}
-  .copy{--y:1345;--w:282;--h:15}
+  .gray{--y:1020;--w:100;--h:100}
+  .c1{--y:1020;--w:282;--h:40}
+  .c2{--x:0;--y:1080;--w:202;--h:40}
+  .c3{--x:88;--y:1100;--w:114;--h:20}
+  .top{--y:1165;--w:282;--h:15;text-align:left;left:var(--L);right:auto}
+  .copy{--y:1185;--w:282;--h:15}
 }
 
 /* ---------- efeitos de entrada e parallax (js/about-fx.js; sem JS a pagina aparece normalmente) ---------- */
@@ -99,11 +98,11 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:
 
 /* celular: a marca fica cortada no topo como na versao horizontal; o conteudo sobe para ocupar o espaco */
 @media (max-width:478px){
-  .pg{--up:-96.2;height:calc(var(--s)*(1303.8 + var(--dyp) + var(--bp,0)))}
+  .pg{--up:-96.2;height:calc(var(--s)*(1143.8 + var(--dyp) + var(--bp,0)))}
   .logo{--y:-24}
   .h1,.pt .h1{--y:100.8}
   .e:not(.logo):not(.h1),.pt .e:not(.logo):not(.h1){--dy:calc(var(--up) + var(--ex,0))}
   /* o texto de apresentacao ocupa 5 linhas no celular: o restante desce 20 */
-  .photo,.belief,.brands-h,.brands,.rule,.cta,.gray{--ex:20}
+  .photo,.belief,.brands-h,.brands,.rule,.gray{--ex:20}
   .lede{--h:100}
 }
