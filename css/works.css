@@ -50,8 +50,9 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 /* ultimo cartao: box branco que preenche todo o espaco entre o menu e o rodape (altura do bloco = tela - rodape; works.js calcula --fh), com as mesmas margens dos outros cartoes: marca do Behance em cima a esquerda, botao do link embaixo a direita */
 .m-cards .list>li.end{height:calc(100svh - var(--fh,0px));background:linear-gradient(#0000 5.2vw,#000 5.2vw)}
 .w.more{background:#fff;color:#000}
-.w.more .lg{position:absolute;left:1.8vw;top:1.8vw;display:block;width:clamp(44px,5.4vw,110px);height:auto;fill:#000}
-.w.more .go{left:auto;right:1.8vw;bottom:2.4vw;border-color:#000;color:#000;background:none}
+.w.more .rg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.w.more .lg{z-index:2;position:absolute;left:1.8vw;top:1.8vw;display:block;width:clamp(44px,5.4vw,110px);height:auto;fill:#000}
+.w.more .go{left:auto;right:1.8vw;bottom:2.4vw;border-color:#000;color:#000;background:#fff;z-index:2}
 .w.more:hover .go,.w.more:focus-visible .go{background:#000;color:#fff}
 .w.more:focus-visible{outline:2px solid #fff;outline-offset:4px}
 
@@ -68,10 +69,12 @@ body.works{background:#000;color:#fff;font-family:"Archivo","Helvetica Neue",Hel
 .js .w.in .t i{opacity:.85;transform:none}
 .js .w.more .lg{opacity:0;transition:opacity .9s .1s}
 .js .w.more.in .lg{opacity:1}
+.js .w.more .rg{opacity:0;transition:opacity 1.1s .15s}
+.js .w.more.in .rg{opacity:1}
 .js .logo{opacity:0;transition:opacity 1.1s .1s}
 .js .intro.in .logo{opacity:1}
 @media (prefers-reduced-motion:reduce){
-  .js .wd>span,.js .w .n,.js .w .c,.js .w .t i,.js .w .go,.js .w.more .lg,.js .logo{transform:none!important;opacity:1!important;transition:none!important}
+  .js .wd>span,.js .w .n,.js .w .c,.js .w .t i,.js .w .go,.js .w.more .lg,.js .w.more .rg,.js .logo{transform:none!important;opacity:1!important;transition:none!important}
   .js .w .t i{opacity:.85!important}
 }
 
