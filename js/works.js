@@ -18,21 +18,25 @@
     update();
   }
 
-  /* o box do Behance fica inteiro na tela quando se chega ao rodape: em janelas baixas o espaco entre o box e o texto do rodape encolhe */
+  /* o box do Behance preenche todo o espaco entre o menu e o rodape: altura do bloco = tela - rodape (--fh).
+     Em janelas baixas o respiro entre o box e o texto do rodape (--y0) encolhe antes de o box ficar menor que o necessario para marca + link */
   function fitFoot(){
     var f=d.querySelector('.foot'),el=d.querySelector('.list>li.end'),w=el&&el.firstElementChild,c=d.querySelector('.list>li:not(.end) .w');
     if(!f||!w||!c)return;
-    f.style.removeProperty('--y0');
-    if(!b.classList.contains('m-cards')||reduce)return;
-    var cap=parseFloat(getComputedStyle(f).getPropertyValue('--y0'))||50;
+    f.style.removeProperty('--y0');el.style.removeProperty('--fh');
+    if(!b.classList.contains('m-cards'))return;
+    var cs=getComputedStyle(f),cap=parseFloat(cs.getPropertyValue('--y0'))||50,K=parseFloat(cs.getPropertyValue('--k'))||237;
     f.style.setProperty('--y0',0);
-    var F0=f.offsetHeight,lastRule=getComputedStyle(f).height;                 // altura do rodape sem o respiro de cima
-    var s=F0/(innerWidth<=478?370:320);                                         // 1 unidade da grade do rodape, em px
-    var top0=parseFloat(getComputedStyle(c).top)||0,wh=w.offsetHeight;
-    var below=el.offsetHeight-(parseFloat(getComputedStyle(w).top)||0)-wh;      // folga abaixo do box dentro do seu bloco
-    var room=innerHeight-top0-wh-below;                                         // altura que sobra para o rodape
-    var y0=Math.max(10,Math.min(cap,(room-F0)/s));
+    var s=f.offsetHeight/K;                                                       // 1 unidade da grade do rodape, em px
+    var wc=getComputedStyle(c),top0=parseFloat(wc.top)||0,bot0=parseFloat(wc.bottom)||0;   // margens de cima e de baixo dos cartoes
+    var lg=w.querySelector('.lg'),go=w.querySelector('.go');
+    var mt=lg?parseFloat(getComputedStyle(lg).top)||0:0,mb=go?parseFloat(getComputedStyle(go).bottom)||0:0;
+    var min=(lg?lg.getBoundingClientRect().height:0)+(go?go.offsetHeight:0)+mt*2+mb;      // altura minima do box: marca + link com as margens do box
+    var H=innerHeight;
+    var y0=Math.max(10,Math.min(cap,(H-top0-bot0-min)/s-K));
     f.style.setProperty('--y0',y0.toFixed(2));
+    var end=Math.max(H-s*(y0+K),top0+bot0+min);
+    el.style.setProperty('--fh',(H-end).toFixed(1)+'px');
   }
   /* "travadinha" a cada card: pontos de parada proprios (os cartoes sao sticky, entao nao servem de ancora) */
   var snaps=null,ys=[0];
